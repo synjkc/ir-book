@@ -1,0 +1,2651 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Linux 和 Windows 应急响应技术手册">
+      
+      
+        <meta name="author" content="NOP Team">
+      
+      
+        <link rel="canonical" href="http://book.noptrace.com/windows/5.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/">
+      
+      
+        <link rel="prev" href="../4.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/">
+      
+      
+        <link rel="next" href="../6.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>远控后门 - 网络安全应急响应手册 — NOPTeam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="index.html#0x00" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-header__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            网络安全应急响应手册 — NOPTeam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              远控后门
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Linux 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Windows 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-nav__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    网络安全应急响应手册 — NOPTeam
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Linux 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Linux 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/3.%E5%A4%84%E7%BD%AE%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    处置前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/4.%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    注意事项
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/5.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/6.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/7.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/8.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/10.%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E5%8C%85%E4%BE%9B%E5%BA%94%E9%93%BE%E6%94%BB%E5%87%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    恶意软件包供应链攻
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/11.%E9%9A%A7%E9%81%93/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/12.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/14.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Windows 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Windows 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.%E4%BA%8B%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    事前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x00" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x00 固定证据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x00 固定证据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统快照
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      磁盘取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      针对性取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      内存取证
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01-ioc" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 确定 ioc 信息
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 主机安全：直接定位文件
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 流量检测： 域名、IP、端口
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x03 流量检测： 域名、IP、端口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-netstat" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. netstat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 图形化工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. DNS 缓存
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 地址诱骗
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 内存搜索关键字
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 寻找恶意样本
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x04 寻找恶意样本">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 任务管理器
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-powershell_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3-wmic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. wmic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-process-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Process Explorer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#5-process-hacker" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Process Hacker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#6-system-informer" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. System Informer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#7-openark" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. OpenArk
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 确定进程启动时间
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x05 确定进程启动时间">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-wmic" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. wmic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3-process-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Process Explorer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-process-hacker" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Process Hacker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#5-system-informer" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. System Informer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#6-openark" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. OpenArk
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 获取异常文件的时间信息
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x06" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x06 处理异常进程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x06 处理异常进程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 恶意文件样本采样
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 威胁分析
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 寻找病毒分析报告
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 进程查杀
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x07" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x07 删除恶意文件
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x07 删除恶意文件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 确定文件占用情况
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 查询注册表
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 删除恶意文件
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x08" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x08 善后阶段
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x09 常规安全检查阶段
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8.%E9%92%93%E9%B1%BC%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    钓鱼事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10.%E9%9A%A7%E9%81%93%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    badusb 投毒事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12.MSSQL%20%E4%BA%8B%E4%BB%B6%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MSSQL 事件排查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x00" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x00 固定证据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x00 固定证据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统快照
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      磁盘取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      针对性取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      内存取证
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01-ioc" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 确定 ioc 信息
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 主机安全：直接定位文件
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03-ip" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 流量检测： 域名、IP、端口
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x03 流量检测： 域名、IP、端口">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-netstat" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. netstat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 图形化工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. DNS 缓存
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. 地址诱骗
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. 内存搜索关键字
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 寻找恶意样本
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x04 寻找恶意样本">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 任务管理器
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-powershell_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3-wmic_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. wmic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-process-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Process Explorer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#5-process-hacker" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Process Hacker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#6-system-informer" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. System Informer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#7-openark" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. OpenArk
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 确定进程启动时间
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x05 确定进程启动时间">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-wmic" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. wmic
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3-process-explorer" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Process Explorer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-process-hacker" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Process Hacker
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#5-system-informer" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. System Informer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#6-openark" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. OpenArk
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#7" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. 获取异常文件的时间信息
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x06" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x06 处理异常进程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x06 处理异常进程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 恶意文件样本采样
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 威胁分析
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 寻找病毒分析报告
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 进程查杀
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x07" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x07 删除恶意文件
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x07 删除恶意文件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 确定文件占用情况
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 查询注册表
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 删除恶意文件
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x08" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x08 善后阶段
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x09 常规安全检查阶段
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>远控后门</h1>
+
+<p><img alt="木马后门处置流程.drawio" src="../images/17fadcd5932025-07-17-160234.png" /></p>
+<h3 id="0x00">0x00 固定证据<a class="headerlink" href="index.html#0x00" title="Permanent link">&para;</a></h3>
+<p>在发生任何安全事件时，确定安全事件真实存在以后，第一步都建议固定证据，固定证据一般有以下几种类型，受害单位可以根据实际需求选择</p>
+<ul>
+<li>系统快照 - 一般云环境比较方便这么做</li>
+<li>磁盘取证</li>
+<li>针对性取证 - 例如日志文件、网络信息、数据库等</li>
+<li>内存取证</li>
+</ul>
+<h4 id="_1">系统快照<a class="headerlink" href="index.html#_1" title="Permanent link">&para;</a></h4>
+<p>这种主要是云环境或虚拟化环境比较方便，目前似乎这类方式取证出来的内容都会丢失内存信息，属于是关机-快照-导出</p>
+<p>虚拟机软件似乎支持例如暂停、冻结等功能，具体根据实际情况决定</p>
+<h4 id="_2">磁盘取证<a class="headerlink" href="index.html#_2" title="Permanent link">&para;</a></h4>
+<p>磁盘取证有很多工具可以考虑</p>
+<ul>
+<li><code>dd</code></li>
+<li><code>FTK Imager</code></li>
+</ul>
+<h4 id="_3">针对性取证<a class="headerlink" href="index.html#_3" title="Permanent link">&para;</a></h4>
+<p>这部分推荐我们自己的 <strong>NOPTrace-Collector</strong></p>
+<blockquote>
+<p>https://github.com/Just-Hack-For-Fun/NOPTrace-Collector</p>
+</blockquote>
+<p>我们还推出了一套数字取证和应急响应规范，可以根据此规范自己开发取证程序</p>
+<blockquote>
+<p>https://github.com/Just-Hack-For-Fun/OpenForensicRules</p>
+</blockquote>
+<h4 id="_4">内存取证<a class="headerlink" href="index.html#_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>DumpIt</code></li>
+<li><code>FTK Imager</code></li>
+</ul>
+<hr />
+<p>取证后，对证据进行分析时，需要先单独复制一份，保持所有安全人员分析的基础是相同的</p>
+<h3 id="0x01-ioc">0x01 确定 ioc 信息<a class="headerlink" href="index.html#0x01-ioc" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>远控后门一般不会由服务器 CPU 或内存等占用过高告警而发现，大多数情况都是安全设备告警，可能是流量设备，可能是主机安全设备</p>
+</blockquote>
+<p>流量设备告警通常可以得到的信息如下</p>
+<ul>
+<li>异常域名</li>
+<li>外连<code>IP</code></li>
+<li>外联端口</li>
+<li>事件时间</li>
+</ul>
+<p>主机安全设备告警通常可以得到的信息如下</p>
+<ul>
+<li>恶意文件位置</li>
+<li>恶意文件动作</li>
+</ul>
+<h3 id="0x02">0x02 主机安全：直接定位文件<a class="headerlink" href="index.html#0x02" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>主机安全程序的详细描述信息十分重要，至少可以知道本次是否执行成功，不过即使执行失败，我们还是需要尝试根据文件位置查找进程</p>
+</blockquote>
+<p>图形化工具中可以直接通过搜索框进行搜索关键字</p>
+<p><img alt="image-20231226174801681" src="../images/e3c77c29c32023-12-26-094802.png" /></p>
+<p>更好方式是通过搜索文件句柄</p>
+<p><img alt="image-20231226180623689" src="../images/142bbed4a12023-12-31-154545.png" /></p>
+<p><img alt="image-20231226181511879" src="../images/bdef7b28672023-12-26-101512.png" /></p>
+<p><img alt="image-20231226181536634" src="../images/52a2d9ecca2023-12-26-101537.png" /></p>
+<p><img alt="image-20231226181705913" src="../images/25ab720f9e2023-12-26-101706.png" /></p>
+<p><code>handle</code> 程序</p>
+<blockquote>
+<p>https://download.sysinternals.com/files/SysinternalsSuite.zip</p>
+<p>这是Sysinternals Suite中的一个方便的命令行实用程序，可显示哪些文件由哪些进程打开等</p>
+<p>可以通过下面的链接单独下载 handle</p>
+<p>https://download.sysinternals.com/files/Handle.zip</p>
+</blockquote>
+<p><img alt="image-20231226180203356" src="../images/ecac53e2a22023-12-26-100204.png" /></p>
+<p><img alt="image-20231226180449899" src="../images/ea1d25dace2023-12-26-100450.png" /></p>
+<p>通过查询文件占用情况，如果发现存在异常进程，可以获取到进程的 <code>pid</code></p>
+<h3 id="0x03-ip">0x03 流量检测： 域名、IP、端口<a class="headerlink" href="index.html#0x03-ip" title="Permanent link">&para;</a></h3>
+<p>如果域名没有采用 <code>cdn</code> 或者有稳定的 <code>ip</code> ，很好办了</p>
+<h4 id="1-netstat">1. netstat<a class="headerlink" href="index.html#1-netstat" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="index.html#__codelineno-0-1"></a>netstat -ano | findstr &quot;ip/端口&quot;
+</code></pre></div>
+<p><img alt="image-20231226205204562" src="../images/9342f3dff02023-12-31-154547.png" /></p>
+<p><code>netstat</code> 这个命令结果和标题栏对应关系没有 <code>Sysinternals Suite</code> 中其他工具那么好，但是还是能看出 <code>pid</code> 的位置</p>
+<h4 id="2-powershell">2. Powershell<a class="headerlink" href="index.html#2-powershell" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="index.html#__codelineno-1-1"></a><span class="nb">Get-NetTCPConnection</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="index.html#__codelineno-1-2"></a><span class="nb">Get-NetUDPEndpoint</span>
+</code></pre></div>
+<p><img alt="image-20231226205702032" src="../images/945b25a6bb2023-12-26-125703.png" /></p>
+<p><img alt="image-20231226205721663" src="../images/a95a1a91be2023-12-26-125722.png" /></p>
+<h4 id="3">3. 图形化工具<a class="headerlink" href="index.html#3" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231226210251647" src="../images/ca3791eda42023-12-26-130252.png" /></p>
+<p><img alt="image-20231226210327951" src="../images/6c8dce502a2023-12-26-130328.png" /></p>
+<p>如果域名采用了 <code>cdn</code> ，且端口号比较大众化，可以考虑 <code>DNS</code>缓存和诱骗的方式</p>
+<h4 id="4-dns">4. DNS 缓存<a class="headerlink" href="index.html#4-dns" title="Permanent link">&para;</a></h4>
+<h5 id="1-cmd">1) cmd<a class="headerlink" href="index.html#1-cmd" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="index.html#__codelineno-2-1"></a>ipconfig /displaydns
+</code></pre></div>
+<p><img alt="image-20231226210747689" src="../images/230b99e6be2023-12-26-130748.png" /></p>
+<h5 id="2-powershell_1">2) Powershell<a class="headerlink" href="index.html#2-powershell_1" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="index.html#__codelineno-3-1"></a><span class="nb">Get-DnsClientCache</span>
+</code></pre></div>
+<p><img alt="image-20231226210854053" src="../images/bd75ba55b52023-12-31-154548.png" /></p>
+<h5 id="3-wmic">3) wmic<a class="headerlink" href="index.html#3-wmic" title="Permanent link">&para;</a></h5>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="index.html#__codelineno-4-1"></a>wmic path Win32_PerfFormattedData_DNS_DNSCache get *
+</code></pre></div>
+<h4 id="5">5. 地址诱骗<a class="headerlink" href="index.html#5" title="Permanent link">&para;</a></h4>
+<ul>
+<li>找一个内网或公网固定IP主机（诱捕主机），监听恶意域名采用对应的端口</li>
+<li>在受害主机上监控受害主机与我们的诱捕主机之间网络连接，若有链接，记录进程id、文件位置等信息</li>
+<li>通过修改 <code>host</code> 文件，将恶意域名解析到我们的诱捕主机上</li>
+<li>等待受害主机上的监控返回结果</li>
+</ul>
+<p>这种方法可以有效解决域名采用了 <code>cdn</code> 找不到IP以及进程的问题</p>
+<p>修改 <code>host</code> 文件方式如下</p>
+<p>以恶意域名 <code>du.testjj.com</code> 为例 </p>
+<p>通过修改 <code>C:\Windows\System32\drivers\etc\hosts</code> 将 <code>du.testjj.com</code> 解析IP修改为 <code>123.123.123.123</code> </p>
+<p><img alt="image-20231229223253408" src="../images/5cd7cc870c2023-12-29-143254.png" /></p>
+<p>直接修改 <code>hosts</code> 无法保存，可以先保存到桌面，之后拖进去覆盖原来的 <code>hosts</code> 文件</p>
+<p><img alt="image-20231229223535911" src="../images/8de5664c532023-12-29-143537.png" /></p>
+<p><img alt="image-20231229223444440" src="../images/b8f195ed5e2023-12-29-143445.png" /></p>
+<p><img alt="image-20231229223637083" src="../images/c5ae0064442023-12-29-143638.png" /></p>
+<p>监控脚本如下</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="index.html#__codelineno-5-1"></a><span class="p">@</span><span class="k">echo</span> off 
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="index.html#__codelineno-5-2"></a>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="index.html#__codelineno-5-3"></a><span class="p">:</span><span class="nl">loop</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="index.html#__codelineno-5-4"></a><span class="k">if</span> <span class="k">exist</span> <span class="s2">&quot;</span><span class="nv">%USERPROFILE%</span><span class="s2">/Desktop/bat_result.txt&quot;</span> <span class="p">(</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="index.html#__codelineno-5-5"></a>    <span class="k">echo</span> <span class="s2">&quot;find it!!!&quot;</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="index.html#__codelineno-5-6"></a>    timeout /T 5 /NOBREAK
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="index.html#__codelineno-5-7"></a>    <span class="k">goto</span> <span class="nl">loop</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="index.html#__codelineno-5-8"></a><span class="p">)</span> <span class="k">else</span> <span class="p">(</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="index.html#__codelineno-5-9"></a><span class="k">for</span> <span class="k">/f</span> <span class="s2">&quot;tokens=5&quot;</span> <span class="se">%%</span>a <span class="k">in</span> <span class="p">(</span><span class="s1">&#39;netstat /ano ^| findstr 123.123.123.123&#39;</span><span class="p">)</span> <span class="k">do</span> <span class="p">(</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="index.html#__codelineno-5-10"></a>wmic process where processid=<span class="se">%%</span>a get name,executablepath,processid,CommandLine <span class="p">&gt;&gt;</span> <span class="nv">%USERPROFILE%</span>/Desktop/bat_result.txt
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="index.html#__codelineno-5-11"></a><span class="p">)</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="index.html#__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="index.html#__codelineno-5-13"></a>timeout /T 1 /NOBREAK
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="index.html#__codelineno-5-14"></a><span class="p">)</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="index.html#__codelineno-5-15"></a>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="index.html#__codelineno-5-16"></a>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="index.html#__codelineno-5-17"></a><span class="k">goto</span> <span class="nl">loop</span>
+</code></pre></div>
+<h4 id="6">6. 内存搜索关键字<a class="headerlink" href="index.html#6" title="Permanent link">&para;</a></h4>
+<p>将已获取的域名、IP等作为关键字，使用僵尸网络查杀工具在内存中进行搜索</p>
+<p><img alt="image-20240306165856571" src="../images/c621985a242024-03-06-085858.png" /></p>
+<p><img alt="image-20240306165934460" src="../images/4b5760239b2024-03-06-085936.png" /></p>
+<p>成功发现恶意程序</p>
+<blockquote>
+<p>具体使用方法见 小技巧 -&gt; 0x03 内存中搜索字符串</p>
+</blockquote>
+<h3 id="0x04">0x04 寻找恶意样本<a class="headerlink" href="index.html#0x04" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>经过以上步骤，已经确定了恶意进程的 pid, 接下来我们通过 pid 找到恶意文件位置以及恶意文件启动时的参数</p>
+</blockquote>
+<h4 id="1">1. 任务管理器<a class="headerlink" href="index.html#1" title="Permanent link">&para;</a></h4>
+<p>任务管理器默认情况显示的列里没有文件位置以及启动参数，可以通过调整显示列来显示</p>
+<p><img alt="image-20231225172617635" src="../images/0405ada4092023-12-25-092617.png" /></p>
+<p><img src="../images/6122a3f4192023-12-25-092657.png" alt="image-20231225172656696" style="zoom:50%;" /></p>
+<p>勾选<code>路径名称</code> 和 <code>命令行</code></p>
+<p><img alt="image-20231225172817154" src="../images/58dd362af22023-12-25-092817.png" /></p>
+<p>至于其他与任务管理器类似的程序也是一样的逻辑</p>
+<h4 id="2-powershell_2">2. Powershell<a class="headerlink" href="index.html#2-powershell_2" title="Permanent link">&para;</a></h4>
+<p>将以下内容保存为 <code>Powershell</code> 脚本 <code>file.ps1</code> ，之后在 <code>Powershell</code> 终端中执行就可以了</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="index.html#__codelineno-6-1"></a><span class="nv">$maliciousPid</span> <span class="p">=</span> <span class="p">&lt;</span><span class="n">恶意进程的PID</span><span class="p">&gt;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="index.html#__codelineno-6-2"></a><span class="nv">$process</span> <span class="p">=</span> <span class="nb">Get-WmiObject</span> <span class="n">-Class</span> <span class="n">Win32_Process</span> <span class="n">-Filter</span> <span class="s2">&quot;ProcessId = $maliciousPid&quot;</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="index.html#__codelineno-6-3"></a><span class="nv">$processName</span> <span class="p">=</span> <span class="nv">$process</span><span class="p">.</span><span class="n">Name</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="index.html#__codelineno-6-4"></a><span class="nv">$processPath</span> <span class="p">=</span> <span class="nv">$process</span><span class="p">.</span><span class="n">ExecutablePath</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="index.html#__codelineno-6-5"></a><span class="nv">$commandLine</span> <span class="p">=</span> <span class="nv">$process</span><span class="p">.</span><span class="n">CommandLine</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="index.html#__codelineno-6-6"></a>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="index.html#__codelineno-6-7"></a><span class="nb">Write-Host</span> <span class="s2">&quot;进程名称：&quot;</span> <span class="n">-NoNewline</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="index.html#__codelineno-6-8"></a><span class="nb">Write-Host</span> <span class="nv">$processName</span>
+<a id="__codelineno-6-9" name="__codelineno-6-9" href="index.html#__codelineno-6-9"></a><span class="nb">Write-Host</span> <span class="s2">&quot;进程文件位置：&quot;</span> <span class="n">-NoNewline</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<a id="__codelineno-6-10" name="__codelineno-6-10" href="index.html#__codelineno-6-10"></a><span class="nb">Write-Host</span> <span class="nv">$processPath</span>
+<a id="__codelineno-6-11" name="__codelineno-6-11" href="index.html#__codelineno-6-11"></a><span class="nb">Write-Host</span> <span class="s2">&quot;命令行参数：&quot;</span> <span class="n">-NoNewline</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span>
+<a id="__codelineno-6-12" name="__codelineno-6-12" href="index.html#__codelineno-6-12"></a><span class="nb">Write-Host</span> <span class="nv">$commandLine</span>
+</code></pre></div>
+<p><img alt="image-20231225171527215" src="../images/5ed88a39a12023-12-25-091527.png" /></p>
+<p>当然，也可以变成一行</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="index.html#__codelineno-7-1"></a><span class="nv">$maliciousPid</span><span class="p">=&lt;</span><span class="n">恶意进程的PID</span><span class="p">&gt;;</span> <span class="nv">$process</span><span class="p">=</span><span class="nb">Get-WmiObject</span> <span class="n">-Class</span> <span class="n">Win32_Process</span> <span class="n">-Filter</span> <span class="s2">&quot;ProcessId = $maliciousPid&quot;</span><span class="p">;</span> <span class="nv">$processName</span><span class="p">=</span><span class="nv">$process</span><span class="p">.</span><span class="n">Name</span><span class="p">;</span> <span class="nv">$processPath</span><span class="p">=</span><span class="nv">$process</span><span class="p">.</span><span class="n">ExecutablePath</span><span class="p">;</span> <span class="nv">$commandLine</span><span class="p">=</span><span class="nv">$process</span><span class="p">.</span><span class="n">CommandLine</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="s2">&quot;进程名称：&quot;</span> <span class="n">-NoNewline</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="nv">$processName</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="s2">&quot;进程文件位置：&quot;</span> <span class="n">-NoNewline</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="nv">$processPath</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="s2">&quot;命令行参数：&quot;</span> <span class="n">-NoNewline</span> <span class="n">-ForegroundColor</span> <span class="n">Green</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="nv">$commandLine</span>
+</code></pre></div>
+<p><img alt="image-20231225181436160" src="../images/2f211928f12023-12-31-154546.png" /></p>
+<h4 id="3-wmic_1">3. wmic<a class="headerlink" href="index.html#3-wmic_1" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="index.html#__codelineno-8-1"></a>wmic process where ProcessId=<span class="p">&lt;</span>恶意进程的PID<span class="p">&gt;</span> get Name, ExecutablePath, CommandLine /format:list
+</code></pre></div>
+<p><img alt="image-20231225180130132" src="../images/9fd0c706d82023-12-25-100130.png" /></p>
+<h4 id="4-process-explorer">4. Process Explorer<a class="headerlink" href="index.html#4-process-explorer" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231225173052589" src="../images/b44246201d2023-12-25-093053.png" /></p>
+<p><img alt="image-20231225173135213" src="../images/b48c3e0d592023-12-25-093136.png" /></p>
+<p>当然，在 <code>Process Explorer</code> 中还可以在选中异常进程后，右键 <code>Properties</code> 看该进程的详细信息</p>
+<p><img alt="image-20231225173338699" src="../images/087d3532022023-12-25-093339.png" /></p>
+<p><img alt="image-20231225173423336" src="../images/ab297b972c2023-12-25-093424.png" /></p>
+<h4 id="5-process-hacker">5. Process Hacker<a class="headerlink" href="index.html#5-process-hacker" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231225173649123" src="../images/b33a03f3dc2023-12-25-093649.png" /></p>
+<p><img alt="image-20231225174141769" src="../images/cf84efca852023-12-25-094142.png" /></p>
+<p>也可以通过右键的方式来查看</p>
+<p><img alt="image-20231225174751172" src="../images/930c0355562023-12-25-094751.png" /></p>
+<h4 id="6-system-informer">6. System Informer<a class="headerlink" href="index.html#6-system-informer" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231225175357702" src="../images/3246c97dcb2023-12-25-095358.png" /></p>
+<p><img alt="image-20231225175451848" src="../images/22e40093fb2023-12-25-095452.png" /></p>
+<p>也可以通过右键进行查看</p>
+<p><img alt="image-20231225175646395" src="../images/f60bf887fd2023-12-25-095647.png" /></p>
+<h4 id="7-openark">7. OpenArk<a class="headerlink" href="index.html#7-openark" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>https://openark.blackint3.com/</p>
+<p>https://github.com/BlackINT3/OpenArk</p>
+</blockquote>
+<p>OpenArk 也是一款集成性的安全排查工具，用于对抗 <code>Rootkit</code></p>
+<p><img alt="" src="../images/fef9fdcdce2024-03-06-092630.png" /></p>
+<p><img alt="image-20240306172736997" src="../images/107edbf8572024-03-06-092739.png" /></p>
+<p>可以查看属性</p>
+<p><img alt="image-20240306172832361" src="../images/dc2d44340c2024-03-06-092834.png" /></p>
+<h3 id="0x05">0x05 确定进程启动时间<a class="headerlink" href="index.html#0x05" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>这一步骤的主要意义在于对比进程启动时间与恶意文件的相关时间，确定在进程启动后，该文件是否修改过。</p>
+<p>根据上述信息简单判断一下启动该异常进程的文件是否为我们找到的文件</p>
+</blockquote>
+<h4 id="1-powershell">1. Powershell<a class="headerlink" href="index.html#1-powershell" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="index.html#__codelineno-9-1"></a><span class="c"># 代码版</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="index.html#__codelineno-9-2"></a><span class="nv">$maliciousPid</span> <span class="p">=</span> <span class="p">&lt;</span><span class="n">恶意进程的PID</span><span class="p">&gt;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="index.html#__codelineno-9-3"></a><span class="nv">$process</span> <span class="p">=</span> <span class="nb">Get-Process</span> <span class="n">-Id</span> <span class="nv">$maliciousPid</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="index.html#__codelineno-9-4"></a><span class="nv">$startTime</span> <span class="p">=</span> <span class="nv">$process</span><span class="p">.</span><span class="n">StartTime</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="index.html#__codelineno-9-5"></a><span class="nb">Write-Host</span> <span class="s2">&quot;进程启动时间：&quot;</span> <span class="n">-NoNewline</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="index.html#__codelineno-9-6"></a><span class="nb">Write-Host</span> <span class="nv">$startTime</span>
+</code></pre></div>
+<p><img alt="image-20231225182054811" src="../images/3b3410d52c2023-12-25-102055.png" /></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="index.html#__codelineno-10-1"></a><span class="c"># 压缩成一条命令</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="index.html#__codelineno-10-2"></a><span class="nv">$maliciousPid</span><span class="p">=&lt;</span><span class="n">恶意进程的PID</span><span class="p">&gt;;</span> <span class="nv">$startTime</span><span class="p">=(</span><span class="nb">Get-Process</span> <span class="n">-Id</span> <span class="nv">$maliciousPid</span><span class="p">).</span><span class="n">StartTime</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="s2">&quot;进程启动时间：&quot;</span> <span class="n">-NoNewline</span><span class="p">;</span> <span class="nb">Write-Host</span> <span class="nv">$startTime</span>
+</code></pre></div>
+<p><img alt="image-20231225182308527" src="../images/b36bc6cfad2023-12-25-102309.png" /></p>
+<h4 id="2-wmic">2. wmic<a class="headerlink" href="index.html#2-wmic" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="index.html#__codelineno-11-1"></a>wmic process where ProcessId=<span class="p">&lt;</span>进程PID<span class="p">&gt;</span> get ProcessId, CreationDate
+</code></pre></div>
+<p><img alt="image-20231225182742005" src="../images/eb939059132023-12-25-102742.png" /></p>
+<p><code>wmic</code> 的显示格式不是很友好，但是依旧可读，而且更详细</p>
+<h4 id="3-process-explorer">3. Process Explorer<a class="headerlink" href="index.html#3-process-explorer" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231225183132434" src="../images/b0bcab1db22023-12-25-103133.png" /></p>
+<p><img alt="image-20231225183212325" src="../images/98e218232c2023-12-25-103213.png" /></p>
+<p>当然还是可以通过右键属性的方式查看</p>
+<p><img alt="image-20231225183356512" src="../images/16722e5c412023-12-25-103357.png" /></p>
+<h4 id="4-process-hacker">4. Process Hacker<a class="headerlink" href="index.html#4-process-hacker" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231225183541441" src="../images/21eb84f2dc2023-12-25-103542.png" /></p>
+<p><img alt="image-20231225183641350" src="../images/23c9b4a24c2023-12-25-103642.png" /></p>
+<p><img alt="image-20231225183734567" src="../images/4edf475bf62023-12-25-103735.png" /></p>
+<h4 id="5-system-informer">5. System Informer<a class="headerlink" href="index.html#5-system-informer" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20231225183839410" src="../images/844fb77d932023-12-25-103840.png" /></p>
+<p><img alt="image-20231225183938654" src="../images/b401264e452023-12-25-103939.png" /></p>
+<p><img alt="image-20231225184006494" src="../images/53a17a35302023-12-25-104007.png" /></p>
+<h4 id="6-openark">6. OpenArk<a class="headerlink" href="index.html#6-openark" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20240306173628097" src="../images/f5fa5a32cd2024-03-06-093630.png" /></p>
+<p><img alt="image-20240306173659134" src="../images/e69e6f9a2e2024-03-06-093701.png" /></p>
+<h4 id="7">7. 获取异常文件的时间信息<a class="headerlink" href="index.html#7" title="Permanent link">&para;</a></h4>
+<p>文件浏览器</p>
+<p><img alt="image-20231225184432453" src="../images/eaddb7876a2023-12-25-104433.png" /></p>
+<p><code>Process Explorer</code></p>
+<p><img alt="image-20231225184929040" src="../images/985acfa0202023-12-25-104929.png" /></p>
+<p><img alt="image-20231225184957562" src="../images/419a2c5e542023-12-25-104960.png" /></p>
+<h3 id="0x06">0x06 处理异常进程<a class="headerlink" href="index.html#0x06" title="Permanent link">&para;</a></h3>
+<h4 id="1_1">1. 恶意文件样本采样<a class="headerlink" href="index.html#1_1" title="Permanent link">&para;</a></h4>
+<p>在 Windows 上这个就简单多了，可以直接通过网络或者 <code>U</code> 盘等介质进行取样</p>
+<h4 id="2">2. 威胁分析<a class="headerlink" href="index.html#2" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>既然有了恶意样本，可以通过人工或在线平台进行分析</p>
+</blockquote>
+<ul>
+<li><a href="https://s.threatbook.cn/">微步云沙箱</a></li>
+<li><a href="https://www.virustotal.com/gui/home/upload">Virustotal</a></li>
+<li><a href="https://www.virscan.org/">virscan</a></li>
+<li><a href="https://habo.qq.com/">哈勃</a></li>
+<li><a href="https://virusscan.jotti.org/">jotti</a></li>
+<li><a href="http://www.scanvir.com/">scanvir</a></li>
+<li><a href="https://www.maldun.com/submit/submit_file/">魔盾</a></li>
+<li><a href="https://www.hybrid-analysis.com/">HYBRID</a></li>
+<li><a href="https://sandbox.ti.qianxin.com/sandbox/page">奇安信情报沙箱</a></li>
+<li><a href="https://sandbox.freebuf.com/">大圣云沙箱检测系统</a></li>
+<li><a href="https://yomi.yoroi.company/upload">YOMI</a></li>
+<li><a href="https://ata.360.net/">360沙箱云</a></li>
+<li><a href="https://sandbox.dbappsecurity.com.cn/">安恒云沙箱</a></li>
+</ul>
+<h4 id="3_1">3. 寻找病毒分析报告<a class="headerlink" href="index.html#3_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="https://edr.sangfor.com.cn/#/information/information?%24tab=b">深信服EDR团队安全情报分析</a></li>
+<li><a href="https://www.huorong.cn/info/">火绒安全最新资讯</a></li>
+<li><a href="https://www.anquanke.com/">安全客</a> </li>
+<li><a href="https://www.freebuf.com/">Freebuf</a></li>
+<li><a href="https://x.threatbook.cn/">微步在线 X 情报社区</a></li>
+<li><a href="https://antiy.cn/research/index.html">安天</a></li>
+<li>...</li>
+</ul>
+<h4 id="4">4. 进程查杀<a class="headerlink" href="index.html#4" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>我们不仅可以杀死进程及进程树，还可以让进程暂停(<code>suspend</code>)或者进程重启</p>
+<p>进程查杀是一个危险操作，所以可以考虑先暂停，看看是否符合预期，再决定是否杀死进程</p>
+<p>需要注意的是，即使暂停了进程，该进程的网络连接不见得会断，一般情况下无法发送和接收数据</p>
+</blockquote>
+<h5 id="1_2">1) 暂停进程<a class="headerlink" href="index.html#1_2" title="Permanent link">&para;</a></h5>
+<p>【资源监视器】</p>
+<p><img alt="image-20231225193714014" src="../images/995a73f9412023-12-25-113715.png" /></p>
+<p><img alt="image-20231225193812404" src="../images/2caff0d54f2023-12-31-154551.png" /></p>
+<p>进程暂停后，<code>ping</code> 的动作随即暂停</p>
+<p><img alt="image-20231225193912250" src="../images/3f31568f7c2023-12-25-113913.png" /></p>
+<p>进程处于暂停状态时，可以恢复进程执行，也可以直接结束掉进程或进程树，我们尝试恢复</p>
+<p><img alt="image-20231225194049209" src="../images/2c97e1ac122023-12-25-114050.png" /></p>
+<p>被暂停掉的进程继续执行，暂停和恢复前 <code>pid</code> 不会发生变化</p>
+<p>通过暂停以及恢复，我们基本可以确定要被处理的进程是否为该进程，当然，如果有必要的话才这么做</p>
+<p>【<code>PsSuspend</code>】</p>
+<blockquote>
+<p>https://learn.microsoft.com/zh-cn/sysinternals/downloads/pssuspend</p>
+<p>https://download.sysinternals.com/files/PSTools.zip</p>
+</blockquote>
+<p>暂停进程</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="index.html#__codelineno-12-1"></a>pssuspend.exe <span class="p">&lt;</span>进程id&gt;
+</code></pre></div>
+<p><img alt="image-20231225200048625" src="../images/f7e755dc692023-12-25-120050.png" /></p>
+<p>恢复进程</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="index.html#__codelineno-13-1"></a>pssuspend.exe -r <span class="p">&lt;</span>进程id&gt;
+</code></pre></div>
+<p><img alt="image-20231225200123427" src="../images/59e0484c962023-12-25-120124.png" /></p>
+<p>其他图形化工具基本上都是右键，点击选择就可以了</p>
+<p><img alt="image-20231225200430381" src="../images/cfce2768c32023-12-31-154544.png" /></p>
+<p><img alt="image-20231225200513961" src="../images/05831cfcb02023-12-25-120515.png" /></p>
+<p><img alt="image-20231225200630188" src="../images/c2bcaf17a02023-12-25-120631.png" /></p>
+<h5 id="2_1">2) 杀死进程<a class="headerlink" href="index.html#2_1" title="Permanent link">&para;</a></h5>
+<p>【<code>taskkill</code>】</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="index.html#__codelineno-14-1"></a>taskkill /F /PID <span class="p">&lt;</span>进程ID&gt;
+</code></pre></div>
+<p><img alt="image-20231225201050318" src="../images/003ef527cb2023-12-25-121051.png" /></p>
+<p>【<code>Powershell</code>】</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="index.html#__codelineno-15-1"></a><span class="nb">Stop-Process</span> <span class="n">-Id</span> <span class="p">&lt;</span><span class="n">进程ID</span><span class="p">&gt;</span> <span class="n">-Force</span>
+</code></pre></div>
+<p><img alt="image-20231225201206388" src="../images/d4473f4be12023-12-25-121207.png" /></p>
+<p>【<code>wmic</code>】</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="index.html#__codelineno-16-1"></a>wmic process where ProcessId=<span class="p">&lt;</span>进程ID<span class="p">&gt;</span> call Terminate
+</code></pre></div>
+<p><img alt="image-20231225201319035" src="../images/e90c4c608b2023-12-25-121320.png" /></p>
+<p>【<code>pskill</code>】</p>
+<blockquote>
+<p>https://download.sysinternals.com/files/PSTools.zip</p>
+</blockquote>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="index.html#__codelineno-17-1"></a>pskill64.exe <span class="p">&lt;</span>进程ID&gt;
+</code></pre></div>
+<p><img alt="image-20231225201603342" src="../images/26c5cd54562023-12-25-121604.png" /></p>
+<p>【资源监视器】</p>
+<p><img alt="image-20231225201751993" src="../images/c2ec5dc98e2023-12-25-121753.png" /></p>
+<p>其他图形化工具也是类似的使用方法</p>
+<p><img alt="image-20231225201922303" src="../images/5f7e25730f2023-12-25-121923.png" /></p>
+<p><img alt="image-20231225201956994" src="../images/9f4dd03b302023-12-25-121958.png" /></p>
+<p><img alt="image-20231225202028668" src="../images/d8ad7db0482023-12-25-122029.png" /></p>
+<h5 id="3_2">3) 杀死进程树<a class="headerlink" href="index.html#3_2" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p>如果恶意进程所在的整个进程树都是恶意的，那就需要杀死整个进程树，在某个进程上杀死进程树就是杀死由该进程起的所有子孙进程</p>
+<p><strong>杀死进程已经是危险操作了，杀死进程树更要谨慎</strong></p>
+</blockquote>
+<p>查看进程树</p>
+<blockquote>
+<p>这件事自带的工具并不直观，需要借助第三方工具</p>
+</blockquote>
+<p>【<code>Process Explorer</code>】</p>
+<p><img alt="image-20231226155009301" src="../images/39c28250412023-12-26-075009.png" /></p>
+<p><img alt="image-20231226155146737" src="../images/2df828c06c2023-12-26-075147.png" /></p>
+<p>可以看到， <code>PING.EXE</code> 进程的父进程为 <code>cmd.exe</code>  <code>pid</code>为 <code>3252</code> , 再上一层父进程为 <code>explorer.exe</code>  <code>pid</code>为 <code>3140</code></p>
+<p>如果此时在 <code>PING.EXE</code> 上右键，杀死进程和杀死进程树是没有大区别的，因为 <code>PING.EXE</code> 并没有子进程，但是如果在上一层 <code>cmd.exe</code> 上杀死进程树，那么 <code>cmd.exe (pid: 3252)</code> 以及其子进程 <code>conhost.exe</code> 和 <code>PING.exe</code> 也会被杀死</p>
+<p>尝试在 <code>PING.EXE</code> 右键杀死进程树</p>
+<p><img alt="image-20231226160725542" src="../images/899152652f2023-12-26-080726.png" /> </p>
+<p><img alt="image-20231226160751369" src="../images/eeab3101872023-12-26-080751.png" /></p>
+<p>可以看到，其实只有 <code>PING.EXE (pid: 6656)</code> 自己被杀死了</p>
+<p>我们再启动 <code>PING.EXE</code> ，尝试在 <code>conhost.exe (pid: 5240)</code> 进程右键杀死进程树</p>
+<p><img alt="image-20231226161631318" src="../images/2cbd15cb212023-12-26-081632.png" /></p>
+<p><img alt="image-20231226161659659" src="../images/01e81524a22023-12-26-081700.png" /></p>
+<p>虽然 <code>cmd</code> 的黑框框消失了，但是 <code>PING.EXE</code> 还在继续运行,如果仅在 <code>cmd.exe (pid: 5272)</code> 上右键，仅杀死进程</p>
+<p><img alt="image-20231226162803459" src="../images/859d7646242023-12-26-082804.png" /></p>
+<p><code>PING.EXE</code> 进程还是会继续运行下去</p>
+<p>接下来尝试"赶尽杀绝"</p>
+<p>尝试重新起一个 <code>cmd</code> 并且执行 <code>PING.EXE</code> ，在 <code>cmd</code> 进程上右键杀死进程组</p>
+<p><img alt="image-20231226163020713" src="../images/0fd89fbd9f2023-12-26-083021.png" /></p>
+<p><img alt="image-20231226163048664" src="../images/2a284780c22023-12-26-083049.png" /></p>
+<p>这回由该<code>cmd.exe (pid: 5500)</code> 其的进程以及子进程都被杀死了</p>
+<p>【<code>Process Hacker</code>】</p>
+<p><code>Process Hacker</code> 以进程树形式显示的话，没有找到相关选项，可能默认就是吧，如果你的不是，可以通过以下方法实现</p>
+<p><img alt="image-20231226163546813" src="../images/bd623df07a2023-12-31-154550.png" /></p>
+<p>点击 <code>Name</code> 标题栏三次，其实就是我们之前排序，第三次正好是取消排序，之后就会以进程树的形式显示</p>
+<p>剩下的使用方法和 <code>Process Explorer</code> 一样了</p>
+<p>【<code>System Informer</code>】</p>
+<p>基本与 <code>Process Hacker</code> 一样</p>
+<p><img alt="image-20231226164132638" src="../images/7419010df22023-12-26-084133.png" /></p>
+<blockquote>
+<p>这里需要提一点，可以看到，在 <code>PING.EXE</code> 上右键时，结束进程树的按钮是灰色的，这些小细节应该就是 <code>System Informer</code> 与 <code>Process Hacker</code> 相比进步的地方吧，所以现在比较建议用新工具，当然前提是你测试过没有蓝屏这种严重 <code>bug</code></p>
+</blockquote>
+<h5 id="4_1">4) 杀死线程<a class="headerlink" href="index.html#4_1" title="Permanent link">&para;</a></h5>
+<blockquote>
+<p>这是一个更加危险的操作，可能对操作系统的稳定性产生影响，尤其是在你手抖的时候</p>
+</blockquote>
+<p>【<code>System Informer</code>】</p>
+<p><img alt="image-20231226173430762" src="../images/c5416d8e092023-12-26-093431.png" /></p>
+<p>通过右键 -&gt; 属性(<code>Properties</code>) -&gt; <code>Threads</code> 就可以看到该进程具体的线程信息了</p>
+<p>在线程上右键就可以选择 <code>Terminate</code> 来杀死线程</p>
+<p><img alt="image-20231226173831344" src="../images/d541a16dbe2023-12-26-093832.png" /></p>
+<p><img alt="image-20231226173913660" src="../images/64a329b9852023-12-26-093914.png" /></p>
+<p>可以看到，杀死 <code>PING.exe</code> 进程中的一个线程后， 原本的 <code>ping</code> 命令卡死了，不再输出 <code>ping</code> 命令的信息，但是并没有退出（结束进程），进程依旧活着，而且剩余两个线程也没有退出</p>
+<p>过了几秒</p>
+<p><img alt="image-20231226174219961" src="../images/6ce895cfbd2023-12-26-094220.png" /></p>
+<p>整个进程死掉了</p>
+<blockquote>
+<p><code>Process Explorer</code>会提示下载一个其他程序，但是不下载也能显示，<code>System informer</code> 没有这个提示</p>
+</blockquote>
+<h3 id="0x07">0x07 删除恶意文件<a class="headerlink" href="index.html#0x07" title="Permanent link">&para;</a></h3>
+<h4 id="1_3">1. 确定文件占用情况<a class="headerlink" href="index.html#1_3" title="Permanent link">&para;</a></h4>
+<p>图形化工具中可以直接通过搜索框进行搜索关键字</p>
+<p><img alt="image-20231226174801681" src="../images/e3c77c29c32023-12-26-094802.png" /></p>
+<p>更好方式是通过搜索文件句柄</p>
+<p><img alt="image-20231226180623689" src="../images/142bbed4a12023-12-31-154545.png" /></p>
+<p><img alt="image-20231226181511879" src="../images/bdef7b28672023-12-26-101512.png" /></p>
+<p><img alt="image-20231226181536634" src="../images/52a2d9ecca2023-12-26-101537.png" /></p>
+<p><img alt="image-20231226181705913" src="../images/25ab720f9e2023-12-26-101706.png" /></p>
+<p><code>handle</code> 程序</p>
+<blockquote>
+<p>https://download.sysinternals.com/files/SysinternalsSuite.zip</p>
+<p>这是Sysinternals Suite中的一个方便的命令行实用程序，可显示哪些文件由哪些进程打开等</p>
+<p>可以通过下面的链接单独下载 handle</p>
+<p>https://download.sysinternals.com/files/Handle.zip</p>
+</blockquote>
+<p><img alt="image-20231226180203356" src="../images/ecac53e2a22023-12-26-100204.png" /></p>
+<p><img alt="image-20231226180449899" src="../images/ea1d25dace2023-12-26-100450.png" /></p>
+<blockquote>
+<p>若发现存在其他进程占用恶意文件，可能也是恶意进程，可以考虑按照之前的方法处理</p>
+</blockquote>
+<h4 id="2_2">2. 查询注册表<a class="headerlink" href="index.html#2_2" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>部分恶意程序可能对注册表进行了修改，内容包含恶意程序的名字，这里需要在注册表中搜索一下</p>
+</blockquote>
+<p><code>Win + r</code> 打开运行框，输入 <code>regedit</code>，回车</p>
+<p><img src="../images/a42047b1d92023-12-26-102536.png" alt="image-20231226182535864" style="zoom:50%;" /></p>
+<p><img src="../images/52097022872023-12-26-102628.png" alt="image-20231226182628065" style="zoom:50%;" /></p>
+<p><img alt="image-20231226182723862" src="../images/a6f2a29b582023-12-26-102724.png" /></p>
+<p>这样就可以进行全局搜索了</p>
+<p><strong>即使搜索到了，也不要着急删除或修改，跟各方确定好，这很重要</strong></p>
+<h4 id="3_3">3. 删除恶意文件<a class="headerlink" href="index.html#3_3" title="Permanent link">&para;</a></h4>
+<p>直接图形化删除或者通过下面的命令</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="index.html#__codelineno-18-1"></a># cmd
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="index.html#__codelineno-18-2"></a>del xxx
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="index.html#__codelineno-19-1"></a><span class="c"># Powershell</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="index.html#__codelineno-19-2"></a><span class="nb">Remove-Item</span> <span class="n">-Path</span> <span class="n">xxx</span>
+</code></pre></div>
+<h3 id="0x08">0x08 善后阶段<a class="headerlink" href="index.html#0x08" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>直接查看善后阶段即可，主要为定损以及针对性排查处理，目的是解决潜在的受害服务器</p>
+</blockquote>
+<h3 id="0x09">0x09 常规安全检查阶段<a class="headerlink" href="index.html#0x09" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>直接根据常规安全检查章节进行安全检查即可，目的是找出当前系统中存在的隐藏后门等</p>
+</blockquote>
+<div style="page-break-after: always;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../4.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 挖矿病毒">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                挖矿病毒
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../6.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-footer__link md-footer__link--next" aria-label="下一页: 勒索病毒">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                勒索病毒
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 NOP Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.expand", "navigation.sections", "navigation.instant", "search.suggest", "search.highlight", "search.share", "content.code.select", "content.code.annotate", "content.code.download", "content.code.edit", "content.code.run", "content.code.tabs", "content.code.fold", "content.code.linenumbers", "content.code.sync", "content.images.lazy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

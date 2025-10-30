@@ -1,0 +1,2481 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Linux 和 Windows 应急响应技术手册">
+      
+      
+        <meta name="author" content="NOP Team">
+      
+      
+        <link rel="canonical" href="http://book.noptrace.com/windows/12.MSSQL%20%E4%BA%8B%E4%BB%B6%E6%8E%92%E6%9F%A5/">
+      
+      
+        <link rel="prev" href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/">
+      
+      
+        <link rel="next" href="../13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>MSSQL 事件排查 - 网络安全应急响应手册 — NOPTeam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="index.html#0x00" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-header__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            网络安全应急响应手册 — NOPTeam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              MSSQL 事件排查
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Linux 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Windows 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-nav__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    网络安全应急响应手册 — NOPTeam
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Linux 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Linux 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/3.%E5%A4%84%E7%BD%AE%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    处置前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/4.%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    注意事项
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/5.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/6.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/7.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/8.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/10.%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E5%8C%85%E4%BE%9B%E5%BA%94%E9%93%BE%E6%94%BB%E5%87%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    恶意软件包供应链攻
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/11.%E9%9A%A7%E9%81%93/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/12.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/14.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Windows 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Windows 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.%E4%BA%8B%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    事前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8.%E9%92%93%E9%B1%BC%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    钓鱼事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10.%E9%9A%A7%E9%81%93%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    badusb 投毒事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    MSSQL 事件排查
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    MSSQL 事件排查
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x00" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x00 固定证据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x00 固定证据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统快照
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      磁盘取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      针对性取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      内存取证
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 简介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 用户及会话分析
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03-mssql" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 MSSQL 登录日志分析
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 SQL执行日志分析
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 存储过程排查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x05 存储过程排查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 排查系统存储过程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 排查扩展存储过程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 用户自定义存储过程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x06" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x06 程序集排查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x06 程序集排查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 查找当前数据库中的程序集
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 查找程序集对应的文件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 添加恶意程序集日志
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 删除程序集
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x07-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x07 作业 (Job)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x07 作业 (Job)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 获取所有的作业(Job)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 新建作业
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 删除作业
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x08" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x08 函数排查
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x09 数据库触发器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x10" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x10 其他内容
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x00" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x00 固定证据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x00 固定证据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统快照
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      磁盘取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      针对性取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      内存取证
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 简介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 用户及会话分析
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03-mssql" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 MSSQL 登录日志分析
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04-sql" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 SQL执行日志分析
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 存储过程排查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x05 存储过程排查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 排查系统存储过程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 排查扩展存储过程
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 用户自定义存储过程
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x06" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x06 程序集排查
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x06 程序集排查">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 查找当前数据库中的程序集
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 查找程序集对应的文件
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 添加恶意程序集日志
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. 删除程序集
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x07-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x07 作业 (Job)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x07 作业 (Job)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-job" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 获取所有的作业(Job)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 新建作业
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 删除作业
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x08" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x08 函数排查
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x09 数据库触发器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x10" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x10 其他内容
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>MSSQL 事件排查</h1>
+
+<p>MSSQL 应急排查部分已经有微步在线应急响应团队、深信服千里目实验室写得非常详细了，本部分基本也就是对其文章的提炼，建议大家阅读 《知攻善防～SQL Server 应急分析（上&amp;下）》、《MSSQL数据库攻击实战指北 | 防守方攻略》</p>
+<blockquote>
+<p>https://mp.weixin.qq.com/s/omDWZ0MK-WRTICXK3K9dZA</p>
+<p>https://mp.weixin.qq.com/s/zfUJnAiSzm-gwYVWxGT7Cw</p>
+<p>https://mp.weixin.qq.com/s/ug5LmTIbrd_jVG-euNr8aw</p>
+</blockquote>
+<h3 id="0x00">0x00 固定证据<a class="headerlink" href="index.html#0x00" title="Permanent link">&para;</a></h3>
+<p>在发生任何安全事件时，确定安全事件真实存在以后，第一步都建议固定证据，固定证据一般有以下几种类型，受害单位可以根据实际需求选择</p>
+<ul>
+<li>系统快照 - 一般云环境比较方便这么做</li>
+<li>磁盘取证</li>
+<li>针对性取证 - 例如日志文件、网络信息、数据库等</li>
+<li>内存取证</li>
+</ul>
+<h4 id="_1">系统快照<a class="headerlink" href="index.html#_1" title="Permanent link">&para;</a></h4>
+<p>这种主要是云环境或虚拟化环境比较方便，目前似乎这类方式取证出来的内容都会丢失内存信息，属于是关机-快照-导出</p>
+<p>虚拟机软件似乎支持例如暂停、冻结等功能，具体根据实际情况决定</p>
+<h4 id="_2">磁盘取证<a class="headerlink" href="index.html#_2" title="Permanent link">&para;</a></h4>
+<p>磁盘取证有很多工具可以考虑</p>
+<ul>
+<li><code>dd</code></li>
+<li><code>FTK Imager</code></li>
+</ul>
+<h4 id="_3">针对性取证<a class="headerlink" href="index.html#_3" title="Permanent link">&para;</a></h4>
+<p>这部分推荐我们自己的 <strong>NOPTrace-Collector</strong></p>
+<blockquote>
+<p>https://github.com/Just-Hack-For-Fun/NOPTrace-Collector</p>
+</blockquote>
+<p>我们还推出了一套数字取证和应急响应规范，可以根据此规范自己开发取证程序</p>
+<blockquote>
+<p>https://github.com/Just-Hack-For-Fun/OpenForensicRules</p>
+</blockquote>
+<h4 id="_4">内存取证<a class="headerlink" href="index.html#_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>DumpIt</code></li>
+<li><code>FTK Imager</code></li>
+</ul>
+<hr />
+<p>取证后，对证据进行分析时，需要先单独复制一份，保持所有安全人员分析的基础是相同的</p>
+<h3 id="0x01">0x01 简介<a class="headerlink" href="index.html#0x01" title="Permanent link">&para;</a></h3>
+<p>MSSQL 是微软官方的一款数据库管理程序，常用于 Windows 操作系统中 .net 开发的系统中，也是攻击者常常利用的攻击点，在非常早期的时候，往往是网站与数据库放在同一个操作系统上，而且 MSSQL 的端口(默认 1433)对外暴露，导致很多安全问题，甚至一些早期黑客还为它专门开发了“1433抓鸡”程序</p>
+<p>现在安全防护水平提升了，MSSQL 面临的威胁主要是以下这些内容:</p>
+<ul>
+<li>弱口令</li>
+<li>SQL 注入</li>
+<li>权限提升</li>
+<li>数据泄露</li>
+<li>隐藏后门</li>
+</ul>
+<p>这里可以看出，我们只需要对以下几种内容进行关注</p>
+<ul>
+<li>MSSQL 登录日志</li>
+<li>MSSQL 数据库操作日志</li>
+<li>MSSQL 相关的基础组件<ul>
+<li>作业(Job)</li>
+<li>存储过程</li>
+<li>OLE 对象接口</li>
+<li>程序集</li>
+<li>备份与恢复过程</li>
+</ul>
+</li>
+</ul>
+<h3 id="0x02">0x02 用户及会话分析<a class="headerlink" href="index.html#0x02" title="Permanent link">&para;</a></h3>
+<p>我们可以查看的是当前可登录的用户以及会话情况</p>
+<p>获取用户信息</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="index.html#__codelineno-0-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="index.html#__codelineno-0-2"></a><span class="w">    </span><span class="n">sys</span><span class="p">.</span><span class="n">server_principals</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="index.html#__codelineno-0-3"></a><span class="k">WHERE</span><span class="w"> </span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="index.html#__codelineno-0-4"></a><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;S&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;U&#39;</span><span class="p">)</span><span class="w"> </span><span class="c1">-- &#39;S&#39; for SQL Server authentication, &#39;U&#39; for Windows authentication</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="index.html#__codelineno-0-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="index.html#__codelineno-0-6"></a><span class="w">    </span><span class="n">name</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709221743039" src="../images/dc6224343b2024-07-09-163935.png" /></p>
+<p>其中 <code>is_disabled</code> 为 1 的用户被禁止了，其中 helper 是我的测试电脑的用户的名字，实际情况可能不一样，当前身份认证模式是混合模式</p>
+<p>也可以通过图形化的方式进行查看</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="index.html#__codelineno-1-1"></a>安全性 -&gt; 登录名 
+</code></pre></div>
+<p><img alt="image-20240710000324777" src="../images/9a2216f6b32024-07-09-163910.png" /></p>
+<p>获取当前会话情况</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="index.html#__codelineno-2-1"></a><span class="k">SELECT</span><span class="w"> </span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="index.html#__codelineno-2-2"></a><span class="w">    </span><span class="n">session_id</span><span class="p">,</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="index.html#__codelineno-2-3"></a><span class="w">    </span><span class="n">login_time</span><span class="p">,</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="index.html#__codelineno-2-4"></a><span class="w">    </span><span class="n">host_name</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="index.html#__codelineno-2-5"></a><span class="w">    </span><span class="n">login_name</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="index.html#__codelineno-2-6"></a><span class="w">    </span><span class="n">program_name</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="index.html#__codelineno-2-7"></a><span class="w">    </span><span class="n">status</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="index.html#__codelineno-2-8"></a><span class="w">    </span><span class="n">last_request_start_time</span><span class="p">,</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="index.html#__codelineno-2-9"></a><span class="w">    </span><span class="n">last_request_end_time</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="index.html#__codelineno-2-10"></a><span class="k">FROM</span><span class="w"> </span>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="index.html#__codelineno-2-11"></a><span class="w">    </span><span class="n">sys</span><span class="p">.</span><span class="n">dm_exec_sessions</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="index.html#__codelineno-2-12"></a><span class="k">WHERE</span><span class="w"> </span>
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="index.html#__codelineno-2-13"></a><span class="w">    </span><span class="n">status</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;sleeping&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;background&#39;</span><span class="p">);</span>
+</code></pre></div>
+<p><img alt="image-20240709221833278" src="../images/7745e05d742024-07-09-163906.png" /></p>
+<h3 id="0x03-mssql">0x03 MSSQL 登录日志分析<a class="headerlink" href="index.html#0x03-mssql" title="Permanent link">&para;</a></h3>
+<p>这部分内容在 暴力破解 -&gt; 0x06 MSSQL 暴力破解 章节已经详细阐述，这里简单介绍一些位置之类的</p>
+<p>MSSQL 2016 中，使用 SSMS 进行数据库连接和管理</p>
+<p><img alt="image-20240709154933891" src="../images/aeabf4d64b2024-07-09-163920.png" /></p>
+<p>在 管理 -&gt; SQL Server日志中可以看到具体的日志信息</p>
+<p><img alt="image-20240709155203414" src="../images/9d3599498e2024-07-09-075203.png" /></p>
+<p>默认情况下似乎不记录登录成功的日志，除非额外配置审计日志</p>
+<p>当然，在这里我们还可以勾选其他日志，一起进行查看</p>
+<h3 id="0x04-sql">0x04 SQL执行日志分析<a class="headerlink" href="index.html#0x04-sql" title="Permanent link">&para;</a></h3>
+<p>默认情况下，其实也不会记录执行的 SQL 语句，即使是出错的 SQL 语句也不会执行</p>
+<p>这也很好理解，增删改查的量这么大，记录起来会严重影响性能并且额外占用资源</p>
+<p>但某些单位自研或者采购的日志记录或者安全设备可能会记录部分或完整的 SQL 日志，比较常见的是记录哪些安全设备认为是可疑或者恶意的请求，这样记录量就会小很多，所以在寻找蛛丝马迹的时候不要忘了安全设备</p>
+<p>如果记录了全量的SQL日志，可以关注除了常规的增删改查以外的日志，尤其是包含以下关键字:</p>
+<ul>
+<li>
+<p><strong>SQL注入相关</strong></p>
+<ul>
+<li>
+<p>字符串拼接：<code>+</code>, <code>||</code>, <code>CONCAT()</code>, <code>CONCAT_WS()</code></p>
+</li>
+<li>
+<p>特殊字符和转义序列：<code>'</code>, <code>--</code>, <code>/*</code>, <code>*/</code>, <code>;</code>, <code>#</code>, <code>\</code></p>
+</li>
+<li>
+<p>错误触发：<code>UNION</code>, <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>AND</code>, <code>OR</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code></p>
+</li>
+<li>
+<p>数据库元信息泄露：<code>DATABASE()</code>, <code>USER()</code>, <code>VERSION()</code>, <code>SYSTEM_USER()</code>, <code>SESSION_USER()</code>, <code>CURRENT_USER()</code>, <code>@@VERSION</code>, <code>@@SERVERNAME</code></p>
+</li>
+<li>
+<p>存储过程调用：<code>EXEC</code>, <code>EXECUTE</code>, <code>SP_EXECUTESQL</code>, <code>xp_cmdshell</code>, <code>sp_OACreate</code>,<code>xp_regwrite</code>, <code>xp_regread</code>, <code>addextendedproc</code></p>
+</li>
+<li>
+<p>文件系统访问：<code>LOAD_FILE()</code>, <code>READTEXT()</code>, <code>WRITETEXT()</code>, <code>BULK INSERT</code></p>
+</li>
+<li>
+<p>内置函数滥用：<code>ASCII()</code>, <code>CHAR()</code>, <code>CHR()</code>, <code>MID()</code>, <code>SUBSTR()</code>, <code>SUBSTRING()</code>, <code>HEX()</code>, <code>UNHEX()</code></p>
+</li>
+<li>非常规的执行时间：特别长的查询执行时间可能表明有异常行为</li>
+<li>频繁的错误尝试：多次失败的登录尝试，或者带有错误信息的查询，可能意味着暴力破解或基于错误的SQL注入攻击尝试</li>
+</ul>
+</li>
+<li>
+<p><strong>数据泄漏相关</strong></p>
+<ul>
+<li>
+<p>大量数据导出：<code>SELECT</code>语句后面跟着大量列名或使用<code>*</code>选择所有列，尤其是与敏感数据相关的表。</p>
+</li>
+<li>
+<p>文件写入操作：<code>INTO OUTFILE</code>, <code>INTO DUMPFILE</code>, <code>BULK INSERT</code>, <code>OPENROWSET()</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>提权与绕过访问控制</strong></p>
+<ul>
+<li>
+<p>权限更改：<code>GRANT</code>, <code>REVOKE</code>, <code>DENY</code>, <code>ALTER AUTHORIZATION</code></p>
+</li>
+<li>
+<p>用户管理：<code>CREATE USER</code>, <code>ALTER USER</code>, <code>DROP USER</code>, <code>LOGIN</code>, <code>LOGOUT</code></p>
+</li>
+<li>
+<p>密码重置或修改：<code>ALTER LOGIN</code>, <code>ALTER USER SET PASSWORD</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>数据库结构修改相关</strong></p>
+<ul>
+<li>
+<p>表和索引管理：<code>CREATE TABLE</code>, <code>DROP TABLE</code>, <code>ALTER TABLE</code>, <code>CREATE INDEX</code>, <code>DROP INDEX</code></p>
+</li>
+<li>
+<p>存储过程和函数修改：<code>CREATE PROCEDURE</code>, <code>ALTER PROCEDURE</code>, <code>DROP PROCEDURE</code>, <code>CREATE FUNCTION</code>, <code>ALTER FUNCTION</code>, <code>DROP FUNCTION</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>信息收集相关</strong></p>
+<ul>
+<li>
+<p>系统信息查询：<code>INFORMATION_SCHEMA.*</code>, <code>sys.*</code> (如<code>sys.databases</code>, <code>sys.tables</code>, <code>sys.columns</code>)</p>
+</li>
+<li>
+<p>枚举数据库和表：<code>SHOW DATABASES</code>, <code>SHOW TABLES</code>, <code>SHOW COLUMNS FROM</code></p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>配置相关</strong></p>
+<ul>
+<li><code>TRUSTWORTHY</code> 一个数据库级别的配置选项，当设置为<code>ON</code>时，允许数据库中的代码执行不受限制的操作，包括读取文件系统、注册表和其他数据库。</li>
+<li><code>show advanced options</code> 这个命令用于显示SQL Server的一些高级配置选项，其中一些可能影响服务器的安全性。这些选项通常不会直接导致安全问题，但它们的不当配置可能会引入风险。</li>
+<li><code>RECONFIGURE</code> 该命令用于在不重启服务的情况下更新SQL Server的运行时配置。这可以立即应用某些配置更改，但如果被攻击者利用，也可以用于迅速改变服务器的安全设置。</li>
+<li><code>sp_configure</code> 攻击者常使用该方法开启 xp_cmdshell</li>
+</ul>
+</li>
+<li>
+<p><strong>程序集相关</strong></p>
+<ul>
+<li><code>Unsafe assembly</code></li>
+</ul>
+</li>
+<li><strong>高危 DLL</strong><ul>
+<li><code>xplog70.dll</code>  可用于恢复xp_cmdshell等存储过程</li>
+<li><code>xpstar.dll</code>  可用于恢复xp_sqlagent_notify</li>
+<li><code>xpsqlbot.dll</code>  可用于恢复xp_qv</li>
+<li><code>odsole70.dll</code> 可用于恢复Sp_OACreate</li>
+</ul>
+</li>
+</ul>
+<h3 id="0x05">0x05 存储过程排查<a class="headerlink" href="index.html#0x05" title="Permanent link">&para;</a></h3>
+<p>只要是看过 Web 安全相关书籍的朋友们肯定听过存储过程这个词，也几乎都听到过 <code>xp_cmdshell</code> 这个词，但对于什么是存储过程可能并不完全了解，当然，这可能并不影响排查</p>
+<p>简单来说存储过程就像是一个写好的函数，它实现了特定的功能，接收我们传递给它的参数，之后按照预期执行，给我们返回结果。需要注意的是，存储过程本身也是可能存在 SQL 注入的</p>
+<p>存储过程分为以下几种</p>
+<ul>
+<li>
+<p><strong>系统存储过程</strong>（System Stored Procedures）:</p>
+<ul>
+<li>这些存储过程由数据库管理系统提供，以<code>sp_</code>为前缀。它们主要用于管理数据库和获取关于数据库的信息，如执行维护任务、查看数据库结构或用户信息。例如，<code>sp_help</code> 可以用来获取对象的帮助信息，<code>sp_helpdb</code> 则可以报告数据库的信息。</li>
+</ul>
+</li>
+<li>
+<p><strong>扩展存储过程</strong>（Extended Stored Procedures）:</p>
+<ul>
+<li>这些存储过程通过动态链接库（DLLs）实现，以<code>xp_</code>为前缀。它们提供了超出标准SQL语言之外的功能，允许直接调用操作系统级的函数，例如<code>xp_cmdshell</code> 就可以用来执行操作系统命令。扩展存储过程需要特别注意安全，因为它们可以执行潜在危险的操作。</li>
+</ul>
+</li>
+<li>
+<p><strong>用户定义的存储过程</strong>（User-defined Stored Procedures）:</p>
+<ul>
+<li>这些存储过程由数据库用户创建，用于执行特定的业务逻辑或数据操作任务。它们可以接受输入参数，返回输出参数，以及执行复杂的事务处理和错误处理。</li>
+</ul>
+</li>
+<li>
+<p><strong>临时存储过程</strong>（Temporary Stored Procedures）:</p>
+<ul>
+<li>临时存储过程在会话期间存在，可以创建局部或全局的临时存储过程。局部临时存储过程名称以<code>#</code>开头，仅在创建它的会话中可见；全局临时存储过程名称以<code>##</code>开头，对所有会话都可见。</li>
+</ul>
+</li>
+<li>
+<p><strong>远程存储过程</strong>（Remote Stored Procedures）:</p>
+<ul>
+<li>这种类型的存储过程在不同的数据库服务器上执行，但可以从本地数据库服务器上调用。这种特性在分布式数据库系统中非常有用。</li>
+</ul>
+</li>
+<li>
+<p><strong>CLR存储过程</strong>（Common Language Runtime Stored Procedures）:</p>
+<ul>
+<li>在 SQL Server 2005 及更高版本中，可以使用 <code>.NET Framework</code> 的 CLR 来编写存储过程，这提供了更丰富的编程模型和更高的执行效率。CLR 存储过程可以用 C#、VB.NET 等语言编写。</li>
+</ul>
+</li>
+</ul>
+<p>MSSQL 不是一个数据库，而是数据库管理系统，也就是它管理着多个数据库，其中系统存储过程 (sp_ 为前缀的)  由 SQL Server 系统提供的，可以在任何数据库上下文中调用，用于执行各种管理任务或获取信息。这些存储过程实际上是存在于<code>master</code>数据库中的，但由于它们的特殊性质，你可以在任何数据库中直接调用它们，而无需显式地指定数据库名称</p>
+<p>扩展存储过程 (主要以 xp_ 为前缀的，也存在 sp_ 为前缀的) 是作为动态链接库（DLL）文件存在于文件系统上的，这些DLL文件是被SQL Server在运行时加载的，它们并不存储在数据库文件中，也不属于任何一个具体的数据库。当在SQL Server中注册一个扩展存储过程时，这个注册信息实际上是保存在<code>master</code>系统数据库中的<code>sys.dlls</code> 和 <code>sys.server_permissions</code> 表里。这意味着一旦注册，扩展存储过程就可以在SQL Server实例下的所有数据库中被调用，只要相应的用户具有足够的权限。</p>
+<p>除了上面两个存储过程以外，其他存储过程均由每个数据库自己维护一份，因此我们排查的时候也是需要挨个数据库排查</p>
+<h4 id="1">1. 排查系统存储过程<a class="headerlink" href="index.html#1" title="Permanent link">&para;</a></h4>
+<p>系统存储过程存储在 <code>master</code> 数据库中</p>
+<p><img alt="image-20240709182402334" src="../images/8db53090e82024-07-09-163907.png" /></p>
+<p>然而比较尴尬的是，默认的系统存储过程有 1000 多个，每一个管理员权限都是可以编辑的，每一个都看一遍的话，时间上来不及，所以我们采取两种方案进行排查</p>
+<ul>
+<li>排查最新修改的系统存储过程</li>
+<li>根据系统存储过程执行记录，排查相关的系统存储过程</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="index.html#__codelineno-3-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">type_desc</span><span class="p">,</span><span class="w"> </span><span class="n">create_date</span><span class="p">,</span><span class="w"> </span><span class="n">modify_date</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="index.html#__codelineno-3-2"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">all_objects</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="index.html#__codelineno-3-3"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;P&#39;</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">LIKE</span><span class="w"> </span><span class="s1">&#39;sp_%&#39;</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="index.html#__codelineno-3-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">modify_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+<p>可以通过在 <code>master</code> 数据库中执行上述语句，找出所有系统存储过程，并按照修改时间倒序排序</p>
+<p><img alt="image-20240709183254616" src="../images/9412d0b2ad2024-07-09-163927.png" /></p>
+<p>假设我们想查看最新修改的这个系统存储过程，可以使用以下语句看一下其定义</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="index.html#__codelineno-4-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">YourDatabaseName</span><span class="p">;</span><span class="w"> </span><span class="c1">-- 替换为实际的数据库名</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="index.html#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">OBJECT_DEFINITION</span><span class="p">(</span><span class="n">OBJECT_ID</span><span class="p">(</span><span class="n">N</span><span class="s1">&#39;YourProcedureName&#39;</span><span class="p">))</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">ProcedureDefinition</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709184742462" src="../images/2b851aaae72024-07-09-104743.png" /></p>
+<p>经过查询发现，其实 <code>sp_MScleanupmergepublisher</code> 这个系统存储过程是<code>sys.sp_MScleanupmergepublisher_internal</code> 系统存储过程的别名，所以我们使用 <code>sys.sp_MScleanupmergepublisher_internal</code> 进行查询</p>
+<p><img alt="image-20240709184951164" src="../images/77e90c9e962024-07-09-163908.png" /></p>
+<p>这回就出现了该系统存储过程的定义，我们复制出来格式化一下</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="index.html#__codelineno-5-1"></a><span class="c1">-- Name: sp_MScleanupmergepublisher_internal</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="index.html#__codelineno-5-2"></a><span class="c1">-- Description: This procedure currently performs the following function(s):</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="index.html#__codelineno-5-3"></a><span class="c1">--              1) Cleans up all the stale dynamic snapshot views</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="index.html#__codelineno-5-4"></a><span class="c1">--              in all databases enabled for merge replication. This</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="index.html#__codelineno-5-5"></a><span class="c1">--              procedure should normally be called at merge publisher startup.</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="index.html#__codelineno-5-6"></a><span class="c1">--</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="index.html#__codelineno-5-7"></a><span class="c1">-- Notes: 1)This procedure is enabled as a startup procedure when a database is</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="index.html#__codelineno-5-8"></a><span class="c1">--        enabled as a first merge publisher database on the server and it</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="index.html#__codelineno-5-9"></a><span class="c1">--        will be unmarked as a startup procedure when the last merge publisher</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="index.html#__codelineno-5-10"></a><span class="c1">--        database is disabled.</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="index.html#__codelineno-5-11"></a><span class="c1">--        2)Errors within the SP are mostly ignored.</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="index.html#__codelineno-5-12"></a><span class="c1">--        3)This procedure can also be used by admins/securityadmins to perform</span>
+<a id="__codelineno-5-13" name="__codelineno-5-13" href="index.html#__codelineno-5-13"></a><span class="c1">--        manual cleanup of all dynamic snapshot views. Note that cleaning up the</span>
+<a id="__codelineno-5-14" name="__codelineno-5-14" href="index.html#__codelineno-5-14"></a><span class="c1">--        dynamic snapshot views can disrupt dynamic snapshots that are being generated.</span>
+<a id="__codelineno-5-15" name="__codelineno-5-15" href="index.html#__codelineno-5-15"></a><span class="c1">--</span>
+<a id="__codelineno-5-16" name="__codelineno-5-16" href="index.html#__codelineno-5-16"></a><span class="c1">-- Returns: (undefined)</span>
+<a id="__codelineno-5-17" name="__codelineno-5-17" href="index.html#__codelineno-5-17"></a><span class="c1">--</span>
+<a id="__codelineno-5-18" name="__codelineno-5-18" href="index.html#__codelineno-5-18"></a><span class="c1">-- Security: Only members of the sysadmin fixed server role can execute this</span>
+<a id="__codelineno-5-19" name="__codelineno-5-19" href="index.html#__codelineno-5-19"></a><span class="c1">--           procedure successfully. So for this procedure to function properly</span>
+<a id="__codelineno-5-20" name="__codelineno-5-20" href="index.html#__codelineno-5-20"></a><span class="c1">--           as a startup procedure, the MSSQLServer service account must be a</span>
+<a id="__codelineno-5-21" name="__codelineno-5-21" href="index.html#__codelineno-5-21"></a><span class="c1">--           member of the sysadmin role.</span>
+<a id="__codelineno-5-22" name="__codelineno-5-22" href="index.html#__codelineno-5-22"></a><span class="c1">-- Requires Certificate signature for catalog access</span>
+<a id="__codelineno-5-23" name="__codelineno-5-23" href="index.html#__codelineno-5-23"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">PROCEDURE</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">sp_MScleanupmergepublisher_internal</span>
+<a id="__codelineno-5-24" name="__codelineno-5-24" href="index.html#__codelineno-5-24"></a><span class="k">AS</span>
+<a id="__codelineno-5-25" name="__codelineno-5-25" href="index.html#__codelineno-5-25"></a><span class="k">BEGIN</span>
+<a id="__codelineno-5-26" name="__codelineno-5-26" href="index.html#__codelineno-5-26"></a><span class="w">    </span><span class="k">SET</span><span class="w"> </span><span class="n">NOCOUNT</span><span class="w"> </span><span class="k">ON</span><span class="p">;</span>
+<a id="__codelineno-5-27" name="__codelineno-5-27" href="index.html#__codelineno-5-27"></a>
+<a id="__codelineno-5-28" name="__codelineno-5-28" href="index.html#__codelineno-5-28"></a><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="o">@</span><span class="n">status_mask</span><span class="w"> </span><span class="nb">INT</span><span class="p">;</span>
+<a id="__codelineno-5-29" name="__codelineno-5-29" href="index.html#__codelineno-5-29"></a><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="o">@</span><span class="n">published_mask</span><span class="w"> </span><span class="nb">INT</span><span class="p">;</span>
+<a id="__codelineno-5-30" name="__codelineno-5-30" href="index.html#__codelineno-5-30"></a><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="o">@</span><span class="n">published_database_name</span><span class="w"> </span><span class="n">SYSNAME</span><span class="p">;</span>
+<a id="__codelineno-5-31" name="__codelineno-5-31" href="index.html#__codelineno-5-31"></a><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="o">@</span><span class="n">command</span><span class="w"> </span><span class="n">NVARCHAR</span><span class="p">(</span><span class="mi">4000</span><span class="p">);</span>
+<a id="__codelineno-5-32" name="__codelineno-5-32" href="index.html#__codelineno-5-32"></a>
+<a id="__codelineno-5-33" name="__codelineno-5-33" href="index.html#__codelineno-5-33"></a><span class="w">    </span><span class="c1">-- Security check: sysadmin only</span>
+<a id="__codelineno-5-34" name="__codelineno-5-34" href="index.html#__codelineno-5-34"></a><span class="w">    </span><span class="k">IF</span><span class="w"> </span><span class="p">(</span><span class="k">ISNULL</span><span class="p">(</span><span class="n">IS_SRVROLEMEMBER</span><span class="p">(</span><span class="s1">&#39;sysadmin&#39;</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<a id="__codelineno-5-35" name="__codelineno-5-35" href="index.html#__codelineno-5-35"></a><span class="w">    </span><span class="k">BEGIN</span>
+<a id="__codelineno-5-36" name="__codelineno-5-36" href="index.html#__codelineno-5-36"></a><span class="w">        </span><span class="n">RAISERROR</span><span class="p">(</span><span class="mi">14260</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-5-37" name="__codelineno-5-37" href="index.html#__codelineno-5-37"></a><span class="w">        </span><span class="k">RETURN</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<a id="__codelineno-5-38" name="__codelineno-5-38" href="index.html#__codelineno-5-38"></a><span class="w">    </span><span class="k">END</span><span class="p">;</span>
+<a id="__codelineno-5-39" name="__codelineno-5-39" href="index.html#__codelineno-5-39"></a>
+<a id="__codelineno-5-40" name="__codelineno-5-40" href="index.html#__codelineno-5-40"></a><span class="w">    </span><span class="c1">-- Masks off the databases with status that we don&#39;t want to deal with</span>
+<a id="__codelineno-5-41" name="__codelineno-5-41" href="index.html#__codelineno-5-41"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@</span><span class="n">status_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="c1">-- loading</span>
+<a id="__codelineno-5-42" name="__codelineno-5-42" href="index.html#__codelineno-5-42"></a><span class="w">                       </span><span class="mi">64</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="c1">-- pre recovery</span>
+<a id="__codelineno-5-43" name="__codelineno-5-43" href="index.html#__codelineno-5-43"></a><span class="w">                       </span><span class="mi">128</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="c1">-- recovering</span>
+<a id="__codelineno-5-44" name="__codelineno-5-44" href="index.html#__codelineno-5-44"></a><span class="w">                       </span><span class="mi">256</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="c1">-- not recovered</span>
+<a id="__codelineno-5-45" name="__codelineno-5-45" href="index.html#__codelineno-5-45"></a><span class="w">                       </span><span class="mi">512</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="c1">-- offline</span>
+<a id="__codelineno-5-46" name="__codelineno-5-46" href="index.html#__codelineno-5-46"></a><span class="w">                       </span><span class="mi">1024</span><span class="p">;</span><span class="w"> </span><span class="c1">-- read only</span>
+<a id="__codelineno-5-47" name="__codelineno-5-47" href="index.html#__codelineno-5-47"></a>
+<a id="__codelineno-5-48" name="__codelineno-5-48" href="index.html#__codelineno-5-48"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@</span><span class="n">published_mask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="c1">-- Merge published</span>
+<a id="__codelineno-5-49" name="__codelineno-5-49" href="index.html#__codelineno-5-49"></a>
+<a id="__codelineno-5-50" name="__codelineno-5-50" href="index.html#__codelineno-5-50"></a><span class="w">    </span><span class="k">DECLARE</span><span class="w"> </span><span class="n">hPublishedDatabase</span><span class="w"> </span><span class="k">CURSOR</span><span class="w"> </span><span class="k">LOCAL</span><span class="w"> </span><span class="n">FAST_FORWARD</span><span class="w"> </span><span class="k">FOR</span>
+<a id="__codelineno-5-51" name="__codelineno-5-51" href="index.html#__codelineno-5-51"></a><span class="w">    </span><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">databases</span>
+<a id="__codelineno-5-52" name="__codelineno-5-52" href="index.html#__codelineno-5-52"></a><span class="w">    </span><span class="k">WHERE</span><span class="w"> </span><span class="p">(</span><span class="n">status</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">@</span><span class="n">status_mask</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-5-53" name="__codelineno-5-53" href="index.html#__codelineno-5-53"></a><span class="w">    </span><span class="k">AND</span><span class="w"> </span><span class="p">(</span><span class="n">category</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="o">@</span><span class="n">published_mask</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<a id="__codelineno-5-54" name="__codelineno-5-54" href="index.html#__codelineno-5-54"></a>
+<a id="__codelineno-5-55" name="__codelineno-5-55" href="index.html#__codelineno-5-55"></a><span class="w">    </span><span class="k">OPEN</span><span class="w"> </span><span class="n">hPublishedDatabase</span><span class="p">;</span>
+<a id="__codelineno-5-56" name="__codelineno-5-56" href="index.html#__codelineno-5-56"></a><span class="w">    </span><span class="k">FETCH</span><span class="w"> </span><span class="n">hPublishedDatabase</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="o">@</span><span class="n">published_database_name</span><span class="p">;</span>
+<a id="__codelineno-5-57" name="__codelineno-5-57" href="index.html#__codelineno-5-57"></a>
+<a id="__codelineno-5-58" name="__codelineno-5-58" href="index.html#__codelineno-5-58"></a><span class="w">    </span><span class="n">WHILE</span><span class="w"> </span><span class="p">(</span><span class="o">@@</span><span class="n">FETCH_STATUS</span><span class="w"> </span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+<a id="__codelineno-5-59" name="__codelineno-5-59" href="index.html#__codelineno-5-59"></a><span class="w">    </span><span class="k">BEGIN</span>
+<a id="__codelineno-5-60" name="__codelineno-5-60" href="index.html#__codelineno-5-60"></a><span class="w">        </span><span class="k">SELECT</span><span class="w"> </span><span class="o">@</span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">QUOTENAME</span><span class="p">(</span><span class="o">@</span><span class="n">published_database_name</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s1">&#39;.sys.sp_MScleanupmergepublisherdb&#39;</span><span class="p">;</span>
+<a id="__codelineno-5-61" name="__codelineno-5-61" href="index.html#__codelineno-5-61"></a><span class="w">        </span><span class="k">EXEC</span><span class="w"> </span><span class="o">@</span><span class="n">command</span><span class="p">;</span>
+<a id="__codelineno-5-62" name="__codelineno-5-62" href="index.html#__codelineno-5-62"></a>
+<a id="__codelineno-5-63" name="__codelineno-5-63" href="index.html#__codelineno-5-63"></a><span class="w">        </span><span class="c1">-- Ignore errors</span>
+<a id="__codelineno-5-64" name="__codelineno-5-64" href="index.html#__codelineno-5-64"></a><span class="w">        </span><span class="k">FETCH</span><span class="w"> </span><span class="n">hPublishedDatabase</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="o">@</span><span class="n">published_database_name</span><span class="p">;</span>
+<a id="__codelineno-5-65" name="__codelineno-5-65" href="index.html#__codelineno-5-65"></a><span class="w">    </span><span class="k">END</span><span class="p">;</span>
+<a id="__codelineno-5-66" name="__codelineno-5-66" href="index.html#__codelineno-5-66"></a>
+<a id="__codelineno-5-67" name="__codelineno-5-67" href="index.html#__codelineno-5-67"></a><span class="w">    </span><span class="k">CLOSE</span><span class="w"> </span><span class="n">hPublishedDatabase</span><span class="p">;</span>
+<a id="__codelineno-5-68" name="__codelineno-5-68" href="index.html#__codelineno-5-68"></a><span class="w">    </span><span class="k">DEALLOCATE</span><span class="w"> </span><span class="n">hPublishedDatabase</span><span class="p">;</span>
+<a id="__codelineno-5-69" name="__codelineno-5-69" href="index.html#__codelineno-5-69"></a><span class="k">END</span><span class="p">;</span>
+</code></pre></div>
+<p>但其实根本没必要，我们是可以直接通过左侧找到该存储过程，右键修改来查看</p>
+<p><img alt="image-20240709183525097" src="../images/2166c491272024-07-09-163941.png" /></p>
+<p>排查系统存储过程的执行记录</p>
+<p>默认 MSSQL 不会记录系统存储过程的执行，我们以 <code>sp_who2</code> 为例</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="index.html#__codelineno-6-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">master</span><span class="p">;</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="index.html#__codelineno-6-2"></a><span class="k">GO</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="index.html#__codelineno-6-3"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">sp_who2</span><span class="p">;</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="index.html#__codelineno-6-4"></a><span class="k">GO</span>
+</code></pre></div>
+<p><img alt="image-20240709190542876" src="../images/df7c8e63162024-07-09-163938.png" /></p>
+<p>执行成功，我们看一下日志中是否存在记录</p>
+<p><img alt="image-20240709190952955" src="../images/393ce49b6f2024-07-09-163925.png" /></p>
+<p>并没有相关记录</p>
+<p>目前还没有发现能够自动化判断是否存在恶意系统存储过程的工具，有的话，后续会添加进手册</p>
+<h4 id="2">2. 排查扩展存储过程<a class="headerlink" href="index.html#2" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="index.html#__codelineno-7-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">YourDatabaseName</span><span class="p">;</span><span class="w"> </span><span class="c1">-- 替换为实际的数据库名</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="index.html#__codelineno-7-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">type_desc</span><span class="p">,</span><span class="w"> </span><span class="n">create_date</span><span class="p">,</span><span class="w"> </span><span class="n">modify_date</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="index.html#__codelineno-7-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">all_objects</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="index.html#__codelineno-7-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;X&#39;</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="index.html#__codelineno-7-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">modify_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709201052752" src="../images/9cbf795e892024-07-09-163942.png" /></p>
+<p>MSSQL 中默认扩展存储过程不只是 xp_ 开头的存储过程，还有 sp_ 开头的存储过程，它们都是 DLL 起的，所以右键没有修改选项</p>
+<p><img alt="image-20240709201208235" src="../images/c3e2a2a5c92024-07-09-163939.png" /></p>
+<p>我们测试一下，执行扩展存储过程是否会留下记录</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="index.html#__codelineno-8-1"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">master</span><span class="p">..</span><span class="n">xp_dirtree</span><span class="w"> </span><span class="s1">&#39;C:\&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709193013388" src="../images/761e961b952024-07-09-163940.png" /></p>
+<p>看来 <code>xp_dirtree</code> 默认还是可以使用的，不需要 <code>EXEC sp_configure 'xp_cmdshell', 1;RECONFIGURE;</code></p>
+<p>我们看一下是否会留下日志</p>
+<p><img alt="image-20240709193341119" src="../images/801eed52e92024-07-09-163936.png" /></p>
+<p>也没有留下日志</p>
+<p>直接使用 <code>xp_cmdshell</code> 会留下什么日志？</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="index.html#__codelineno-9-1"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">master</span><span class="p">..</span><span class="n">xp_cmdshell</span><span class="w"> </span><span class="s1">&#39;dir C:\&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709201901952" src="../images/93c1e42cf92024-07-09-163933.png" /></p>
+<p><img alt="image-20240709201940969" src="../images/a86dee8aa82024-07-09-163917.png" /></p>
+<p>可以看到，留下了两条日志，内容一样，这也就意味着如果攻击者贸然执行了 <code>xp_cmdshell</code> 是有可能在日志里留下痕迹的</p>
+<p>如果以管理员权限配置可以执行 <code>xp_cmdshell</code> ，会留下什么日志</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="index.html#__codelineno-10-1"></a><span class="c1">-- 启用 xp_cmdshell</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="index.html#__codelineno-10-2"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">sp_configure</span><span class="w"> </span><span class="s1">&#39;show advanced options&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="index.html#__codelineno-10-3"></a><span class="n">RECONFIGURE</span><span class="p">;</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="index.html#__codelineno-10-4"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">sp_configure</span><span class="w"> </span><span class="s1">&#39;xp_cmdshell&#39;</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="index.html#__codelineno-10-5"></a><span class="n">RECONFIGURE</span><span class="p">;</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="index.html#__codelineno-10-6"></a>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="index.html#__codelineno-10-7"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">master</span><span class="p">..</span><span class="n">xp_cmdshell</span><span class="w"> </span><span class="s1">&#39;dir C:\&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709202214039" src="../images/78129b93d32024-07-09-163937.png" /></p>
+<p>成功执行，我们去看一下日志情况</p>
+<p><img alt="image-20240709202321159" src="../images/bb511edcc42024-07-09-163944.png" /></p>
+<p>产生了四条日志，本质上是两条，就告诉我们 <code>show advanced options</code> 配置项由 0 转为 1 ；<code>xp_cmdshell</code> 配置项由 0 转为 1</p>
+<p>所以我们的排查也就分为两个方向</p>
+<ul>
+<li>根据日志排查</li>
+<li>根据常见和修改时间排查</li>
+</ul>
+<p>根据修改时间排查的语句为</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="index.html#__codelineno-11-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">master</span><span class="p">;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="index.html#__codelineno-11-2"></a><span class="k">GO</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="index.html#__codelineno-11-3"></a>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="index.html#__codelineno-11-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">create_date</span><span class="p">,</span><span class="w"> </span><span class="n">modify_date</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="index.html#__codelineno-11-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">all_objects</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="index.html#__codelineno-11-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="k">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;X&#39;</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="index.html#__codelineno-11-7"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">modify_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709202643408" src="../images/7dd6ffdf6a2024-07-09-163911.png" /></p>
+<p>像刚才的配置更改与创建和修改时间没关系，不会影响排查结果</p>
+<p>假设 <code>xp_prop_oledb_provider</code> 是近期修改过的，与前面的时间截然不同，我们如何找到对应的 DLL 呢？</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="index.html#__codelineno-12-1"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">sp_helpextendedproc</span><span class="w"> </span><span class="s1">&#39;xxxxxxx&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709224932298" src="../images/bb4a14d6a22024-07-09-163909.png" /></p>
+<p>可以看到这里只有 dll 文件的名字，没有路径，它所在位置为</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="index.html#__codelineno-13-1"></a>C:\Program Files\Microsoft SQL Server\MSSQL13.MSSQLSERVER\MSSQL\Binn\XPStar.DLL
+</code></pre></div>
+<p><img alt="image-20240709225050665" src="../images/7d674b9eda2024-07-09-163948.png" /></p>
+<p>路径里包含 MSSQL 版本信息，所以根据实际情况更改，该目录下的 DLL 文件基本都有签名</p>
+<p><img alt="image-20240709225505975" src="../images/caa77cf0142024-07-09-163913.png" /></p>
+<p>如果是攻击者制定的 DLL 创建的存储过程，可能会显示出绝对路径</p>
+<p><img alt="image-20240709225348800" src="../images/6bf992eb7b2024-07-09-163932.png" /></p>
+<p>对于扩展存储过程，无法直接修改其内容，直接右键删除就好，或者通过以下命令</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="index.html#__codelineno-14-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">master</span><span class="p">;</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="index.html#__codelineno-14-2"></a><span class="k">GO</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="index.html#__codelineno-14-3"></a><span class="k">EXEC</span><span class="w"> </span><span class="n">sp_dropextendedproc</span><span class="w"> </span><span class="n">N</span><span class="s1">&#39;YourMaliciousProc&#39;</span><span class="p">;</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="index.html#__codelineno-14-4"></a><span class="k">GO</span>
+</code></pre></div>
+<p><img alt="image-20240709225739216" src="../images/6f932129722024-07-09-163918.png" /></p>
+<p>删除后，可以通过以下命令确定结果</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="index.html#__codelineno-15-1"></a><span class="k">SELECT</span><span class="w"> </span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="index.html#__codelineno-15-2"></a><span class="w">    </span><span class="n">name</span><span class="p">,</span><span class="w"> </span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="index.html#__codelineno-15-3"></a><span class="w">    </span><span class="n">type_desc</span><span class="w"> </span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="index.html#__codelineno-15-4"></a><span class="k">FROM</span><span class="w"> </span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="index.html#__codelineno-15-5"></a><span class="w">    </span><span class="n">sys</span><span class="p">.</span><span class="n">server_principals</span><span class="w"> </span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="index.html#__codelineno-15-6"></a><span class="k">WHERE</span><span class="w"> </span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="index.html#__codelineno-15-7"></a><span class="w">    </span><span class="k">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;X&#39;</span><span class="w"> </span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="index.html#__codelineno-15-8"></a><span class="k">AND</span><span class="w"> </span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="index.html#__codelineno-15-9"></a><span class="w">    </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="s1">&#39;YourMaliciousProc&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709225838398" src="../images/9c3a8c61a82024-07-09-145839.png" /></p>
+<p>加载扩展存储过程会留下日志</p>
+<p><img alt="image-20240709230013761" src="../images/c66a8ad0bc2024-07-09-163949.png" /></p>
+<h4 id="3">3. 用户自定义存储过程<a class="headerlink" href="index.html#3" title="Permanent link">&para;</a></h4>
+<p>用户自定义存储过程是每个数据库单独定义的，所以在检查的时候也要检查所有的数据库的用户自定义存储过程</p>
+<p>数据库 -&gt; 数据库名字 -&gt; 可编程性 -&gt; 存储过程</p>
+<p><img alt="image-20240709231256717" src="../images/079a4cff8a2024-07-09-151257.png" /></p>
+<p>默认情况下，只有系统存储过程一个节点，如果还有其他的，例如本案例中的 <code>dbo.usp_GetCustomerInfo</code> 就是用户自定义的存储过程，可以直接编辑并且可以删除</p>
+<p>查找每一个数据库的自定义存储过程进行一一确认即可</p>
+<h3 id="0x06">0x06 程序集排查<a class="headerlink" href="index.html#0x06" title="Permanent link">&para;</a></h3>
+<p>在 Microsoft SQL Server 2016 中，程序集（Assemblies）是指托管代码（Managed Code）程序集，可以使用 .NET 框架编写并在 SQL Server 中托管和执行。通过使用程序集，开发人员可以编写复杂的逻辑，并将其集成到 SQL Server 中，以扩展其功能。</p>
+<p>简单来说就是使用 .Net 语言编写程序，编译成DLL，之后加载进 MSSQL 中，之后 MSSQL 就可以使用该 DLL 中的功能，创建存储过程或者函数。</p>
+<p>在 Microsoft SQL Server 中，程序集（Assemblies）是每个数据库单独使用的，而不是所有数据库共用的。每个数据库有自己的程序集空间，程序集在一个数据库中创建后，只能在该数据库内使用。</p>
+<h4 id="1_1">1. 查找当前数据库中的程序集<a class="headerlink" href="index.html#1_1" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="index.html#__codelineno-16-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">assemblies</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709232327511" src="../images/b6412a2d442024-07-09-163931.png" /></p>
+<p><code>Microsoft.SqlServer.Types</code> 应该是每个数据库默认的程序集，我们可以通过图形化的方式查看程序集</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="index.html#__codelineno-17-1"></a>数据库 -&gt; 数据库名称 -&gt; 可编程性 -&gt; 程序集
+</code></pre></div>
+<p><img alt="image-20240709232524047" src="../images/e0b75b38942024-07-09-152525.png" /></p>
+<h4 id="2_1">2. 查找程序集对应的文件<a class="headerlink" href="index.html#2_1" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="index.html#__codelineno-18-1"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">sys</span><span class="p">.</span><span class="n">assembly_files</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709232616562" src="../images/2aa00acd562024-07-09-163921.png" /></p>
+<p>该文件所在路径为</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="index.html#__codelineno-19-1"></a>C:\Windows\assembly\GAC_MSIL\Microsoft.SqlServer.Types\13.0.0.0__89845dcd8080cc91
+</code></pre></div>
+<p><img alt="image-20240709233232471" src="../images/07b2bcf0652024-07-09-163926.png" /></p>
+<h4 id="3_1">3. 添加恶意程序集日志<a class="headerlink" href="index.html#3_1" title="Permanent link">&para;</a></h4>
+<p>将以下 C# 代码保存为 MyStoredProcedures.cs </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="index.html#__codelineno-20-1"></a><span class="k">using</span><span class="w"> </span><span class="nn">System</span><span class="p">;</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="index.html#__codelineno-20-2"></a><span class="k">using</span><span class="w"> </span><span class="nn">System.Data.SqlTypes</span><span class="p">;</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="index.html#__codelineno-20-3"></a><span class="k">using</span><span class="w"> </span><span class="nn">Microsoft.SqlServer.Server</span><span class="p">;</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="index.html#__codelineno-20-4"></a>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="index.html#__codelineno-20-5"></a><span class="k">public</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MyStoredProcedures</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="index.html#__codelineno-20-6"></a><span class="p">{</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="index.html#__codelineno-20-7"></a><span class="w">    </span><span class="na">[SqlProcedure]</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="index.html#__codelineno-20-8"></a><span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">HelloWorld</span><span class="p">()</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="index.html#__codelineno-20-9"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="index.html#__codelineno-20-10"></a><span class="w">        </span><span class="n">SqlContext</span><span class="p">.</span><span class="n">Pipe</span><span class="p">.</span><span class="n">Send</span><span class="p">(</span><span class="s">&quot;Hello, world!&quot;</span><span class="p">);</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="index.html#__codelineno-20-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="index.html#__codelineno-20-12"></a><span class="p">}</span>
+</code></pre></div>
+<p>使用 csc.exe 编译成 DLL </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="index.html#__codelineno-21-1"></a>csc /target:library /out:MyStoredProcedures.dll MyStoredProcedures.cs
+</code></pre></div>
+<p><img alt="image-20240709235231419" src="../images/4971cbd9ad2024-07-09-163943.png" /></p>
+<p>导入程序集</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="index.html#__codelineno-22-1"></a><span class="c1">-- 导入程序集</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="index.html#__codelineno-22-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="n">ASSEMBLY</span><span class="w"> </span><span class="n">MyStoredProcedures</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="index.html#__codelineno-22-3"></a><span class="k">FROM</span><span class="w"> </span><span class="s1">&#39;C:\Path\To\MyStoredProcedures.dll&#39;</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="index.html#__codelineno-22-4"></a><span class="k">WITH</span><span class="w"> </span><span class="n">PERMISSION_SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SAFE</span>
+</code></pre></div>
+<p><img alt="image-20240709234859286" src="../images/d6ae5f05952024-07-09-163914.png" /></p>
+<p>刷新一下</p>
+<p><img alt="image-20240709234922295" src="../images/b97003ea0b2024-07-09-154923.png" /></p>
+<p>在程序集处成功显示出来，观察一下日志</p>
+<p><img alt="image-20240709235040639" src="../images/8d5570d7562024-07-09-163912.png" /></p>
+<p>这里的日志显示的是 AppDomain 2 (MyDatabase.dbo[ddl].1)已卸载。</p>
+<h4 id="4">4. 删除程序集<a class="headerlink" href="index.html#4" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20240709235516490" src="../images/4b891f636d2024-07-09-163929.png" /></p>
+<p>直接右键删除即可</p>
+<p>或者通过 SQL 命令</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="index.html#__codelineno-23-1"></a><span class="c1">-- 删除程序集</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="index.html#__codelineno-23-2"></a><span class="k">DROP</span><span class="w"> </span><span class="n">ASSEMBLY</span><span class="w"> </span><span class="n">MyStoredProcedures</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240709235612110" src="../images/25c3eefa4c2024-07-09-163946.png" /></p>
+<p>刷新页面</p>
+<p><img alt="image-20240709235712033" src="../images/2cfff266692024-07-09-163915.png" /></p>
+<p>删除程序集不会记录日志</p>
+<h3 id="0x07-job">0x07 作业 (Job)<a class="headerlink" href="index.html#0x07-job" title="Permanent link">&para;</a></h3>
+<p>“作业”（Jobs）是一种自动化任务的机制，允许数据库管理员（DBA）和开发人员调度和执行一系列预定义的操作。这些作业可以在特定的时间点或根据预定的时间表自动运行，也可以由用户手动触发。</p>
+<p>一个 SQL Server 作业通常包含以下组成部分：</p>
+<ol>
+<li><strong>作业名称</strong>：用来标识作业的唯一名称。</li>
+<li><strong>所有者</strong>：指定作业的拥有者，通常是 SQL Server 登录账户或 Windows 用户账户。</li>
+<li><strong>步骤</strong>：作业的一个步骤是一组可以执行的操作，比如运行 T-SQL 语句、执行存储过程、导入导出数据、发送电子邮件等。一个作业可以包含多个步骤，步骤之间可以有依赖关系，前一个步骤的执行结果可以决定后续步骤是否执行。</li>
+<li><strong>计划</strong>：定义作业何时运行的时间表，可以是一次性的，也可以是周期性的，比如每天、每周、每月等。</li>
+<li><strong>警报</strong>：可以配置作业在特定条件下触发警报，例如当作业失败时通知管理员。</li>
+<li><strong>通知</strong>：作业可以配置通知选项，以便在作业开始、完成或失败时发送电子邮件或短信给指定的收件人。</li>
+<li><strong>历史记录</strong>：SQL Server 作业保留执行历史记录，包括开始时间、结束时间、持续时间以及作业的状态（如成功、失败或正在运行）。</li>
+<li><strong>安全性</strong>：可以设置作业的安全级别，例如限制哪些用户可以查看或修改作业。</li>
+</ol>
+<p>作业是由 SQL Server Agent 统一管理，这意味着作业是跨所有数据库的，或者说是在 SQL Server 实例级别的。SQL Server Agent 是一个服务，它负责调度和执行预先定义的任务，即作业</p>
+<h4 id="1-job">1. 获取所有的作业(Job)<a class="headerlink" href="index.html#1-job" title="Permanent link">&para;</a></h4>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="index.html#__codelineno-24-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">msdb</span><span class="p">;</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="index.html#__codelineno-24-2"></a><span class="k">GO</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="index.html#__codelineno-24-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">sysjobs</span><span class="p">;</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="index.html#__codelineno-24-4"></a><span class="k">GO</span>
+</code></pre></div>
+<p><img alt="image-20240710000920066" src="../images/7c966190302024-07-09-163930.png" /></p>
+<p>可以看到有一条作业，查看该作业详细信息</p>
+<p>通过 <code>job_id</code> 查询更多信息</p>
+<p>查询作业步骤</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="index.html#__codelineno-25-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">msdb</span><span class="p">;</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="index.html#__codelineno-25-2"></a><span class="k">GO</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="index.html#__codelineno-25-3"></a>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="index.html#__codelineno-25-4"></a><span class="c1">-- 作业步骤信息</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="index.html#__codelineno-25-5"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="index.html#__codelineno-25-6"></a><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">sysjobsteps</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="index.html#__codelineno-25-7"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">job_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;267BA740-1476-49E2-9F5C-B3CDD78B1B9C&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240710001405504" src="../images/48253b915f2024-07-09-163922.png" /></p>
+<p>查询作业执行历史</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="index.html#__codelineno-26-1"></a><span class="n">USE</span><span class="w"> </span><span class="n">msdb</span><span class="p">;</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="index.html#__codelineno-26-2"></a><span class="k">GO</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="index.html#__codelineno-26-3"></a>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="index.html#__codelineno-26-4"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="index.html#__codelineno-26-5"></a><span class="k">FROM</span><span class="w"> </span><span class="n">dbo</span><span class="p">.</span><span class="n">sysjobhistory</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="index.html#__codelineno-26-6"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">job_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;267BA740-1476-49E2-9F5C-B3CDD78B1B9C&#39;</span><span class="p">;</span>
+</code></pre></div>
+<p><img alt="image-20240710001502132" src="../images/0bd84815492024-07-09-163928.png" /></p>
+<p>看来该作业从来没有执行过</p>
+<p>当然也可以通过图形化获取作业信息</p>
+<p><img alt="image-20240710001623101" src="../images/82598937f32024-07-09-161624.png" /></p>
+<p>可以看到，默认情况下被禁用了，我们右键启动</p>
+<p><img alt="image-20240710001816255" src="../images/0d746f9c5c2024-07-09-161817.png" /></p>
+<p><img alt="image-20240710001911474" src="../images/3224dcae282024-07-09-163916.png" /></p>
+<p>可以通过点击直接查看作业列表，并查看作业的详细信息，<code>syspolicy_purge_history</code> 是默认存在的</p>
+<p>可以通过作业活动监视器查看作业活动情况</p>
+<p><img alt="image-20240710002120255" src="../images/2e984cdbbe2024-07-09-163934.png" /></p>
+<p>可以通过错误日志查看作业产生的错误</p>
+<p><img alt="image-20240710002201413" src="../images/d262607fcc2024-07-09-162202.png" /></p>
+<h4 id="2_2">2. 新建作业<a class="headerlink" href="index.html#2_2" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20240710002254043" src="../images/c7afa085ef2024-07-09-163945.png" /></p>
+<p>查看日志</p>
+<p><img alt="image-20240710002358723" src="../images/8a4d43ae8d2024-07-09-163919.png" /></p>
+<p>并不会记录新建作业的日志</p>
+<h4 id="3_2">3. 删除作业<a class="headerlink" href="index.html#3_2" title="Permanent link">&para;</a></h4>
+<p><img alt="image-20240710002504735" src="../images/854cba321e2024-07-09-163951.png" /></p>
+<h3 id="0x08">0x08 函数排查<a class="headerlink" href="index.html#0x08" title="Permanent link">&para;</a></h3>
+<p>在 SQL Server 2016 中，用户可以创建两种类型的自定义函数：标量值函数和内聚表值函数（Table-Valued Functions）。标量值函数返回一个单一值，而表值函数可以返回一个结果集，类似于一个表。</p>
+<p>每个数据库有自己的函数，MSSQL 2016 默认情况下，默认数据库以及新建的数据库均无以下函数</p>
+<ul>
+<li>标量值函数</li>
+<li>表值函数</li>
+<li>聚合函数</li>
+</ul>
+<p><img alt="image-20240710003425105" src="../images/ff5ff33c8f2024-07-09-163923.png" /></p>
+<h3 id="0x09">0x09 数据库触发器<a class="headerlink" href="index.html#0x09" title="Permanent link">&para;</a></h3>
+<p>在 MSSQL 2016 中默认情况下默认数据库以及新建数据库均无数据库触发器</p>
+<p><img alt="image-20240710003531794" src="../images/046af318772024-07-09-163924.png" /></p>
+<h3 id="0x10">0x10 其他内容<a class="headerlink" href="index.html#0x10" title="Permanent link">&para;</a></h3>
+<p>其他内容的排查就需要将受害现场与纯净的数据库管理系统进行对比了，对比出现的差异与开发、运维等相关人员确认</p>
+<div style="page-break-after: always;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/" class="md-footer__link md-footer__link--prev" aria-label="上一页: badusb 投毒事件">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                badusb 投毒事件
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-footer__link md-footer__link--next" aria-label="下一页: 善后阶段">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                善后阶段
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 NOP Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.expand", "navigation.sections", "navigation.instant", "search.suggest", "search.highlight", "search.share", "content.code.select", "content.code.annotate", "content.code.download", "content.code.edit", "content.code.run", "content.code.tabs", "content.code.fold", "content.code.linenumbers", "content.code.sync", "content.images.lazy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

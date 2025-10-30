@@ -1,0 +1,2587 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Linux 和 Windows 应急响应技术手册">
+      
+      
+        <meta name="author" content="NOP Team">
+      
+      
+        <link rel="canonical" href="http://book.noptrace.com/windows/10.%E9%9A%A7%E9%81%93%E4%BA%8B%E4%BB%B6/">
+      
+      
+        <link rel="prev" href="../9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/">
+      
+      
+        <link rel="next" href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>隧道事件 - 网络安全应急响应手册 — NOPTeam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="index.html#0x00" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-header__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            网络安全应急响应手册 — NOPTeam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              隧道事件
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Linux 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Windows 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-nav__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    网络安全应急响应手册 — NOPTeam
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Linux 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Linux 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/3.%E5%A4%84%E7%BD%AE%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    处置前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/4.%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    注意事项
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/5.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/6.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/7.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/8.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/10.%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E5%8C%85%E4%BE%9B%E5%BA%94%E9%93%BE%E6%94%BB%E5%87%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    恶意软件包供应链攻
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/11.%E9%9A%A7%E9%81%93/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/12.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/14.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Windows 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Windows 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.%E4%BA%8B%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    事前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8.%E9%92%93%E9%B1%BC%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    钓鱼事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    隧道事件
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道事件
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x00" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x00 简介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 固定证据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x01 固定证据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统快照
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      磁盘取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      针对性取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      内存取证
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 DNS 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x02 DNS 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03-icmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 ICMP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x03 ICMP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 TCP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x04 TCP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 UDP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x05 UDP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x06-kcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x06 KCP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x06 KCP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x07-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x07 QUIC 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x07 QUIC 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常用工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x08-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x08 Web 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x08 Web 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x09 隧道处置流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x09 隧道处置流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-mma" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. MMA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-netsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Netsh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常规处置
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    badusb 投毒事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12.MSSQL%20%E4%BA%8B%E4%BB%B6%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MSSQL 事件排查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x00" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x00 简介
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 固定证据
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x01 固定证据">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      系统快照
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      磁盘取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      针对性取证
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      内存取证
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02-dns" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 DNS 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x02 DNS 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03-icmp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 ICMP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x03 ICMP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04-tcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 TCP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x04 TCP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05-udp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 UDP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x05 UDP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x06-kcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x06 KCP 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x06 KCP 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x07-quic" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x07 QUIC 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x07 QUIC 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常用工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x08-web" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x08 Web 隧道
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x08 Web 隧道">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. 原理
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. 常见工具
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常见特征
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x09" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x09 隧道处置流程
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x09 隧道处置流程">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-mma" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. MMA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-netsh" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Netsh
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. 常规处置
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>隧道事件</h1>
+
+<h3 id="0x00">0x00 简介<a class="headerlink" href="index.html#0x00" title="Permanent link">&para;</a></h3>
+<p>隧道事件的事件来源一般有以下几种：</p>
+<ul>
+<li>流量设备发现存在网络隧道</li>
+<li>主机安全程序发现存在网络隧道或相关文件、进程</li>
+<li>排查过程中发现存在跳板机痕迹等，进而发现隧道</li>
+<li>运维相关人员发现异常端口等</li>
+</ul>
+<p>其实大家可以发现，处理隧道与处理远控后门没有太大的区别，因为隧道本身就是后门大概念中的一部分，所以也是通过各种特征找到 <code>PID</code> ，进而处理</p>
+<p><strong>大多数协议隧道都包含两点特征</strong>： </p>
+<ol>
+<li>存在短时间、单一目标、频繁请求的该协议的数据包</li>
+<li>可能出现额外本地到本地的连接 (127.0.0.1:xx -&gt; 127.0.0.1:xx)</li>
+</ol>
+<p>大家需要明白一点，发现隧道并不是应急人员要做的，验证处理才是，现在隧道程序五花八门，尝试去记住特征并识别意义并不大，下面的部分也仅仅是介绍一些隧道技术与正常网络连接的差异，如果隧道程序想做，完全可以做到和正常网络连接没区别</p>
+<blockquote>
+<p>这里给大家推荐一篇总结内网代理工具与检测方法研究的文章，下面部分内容参考该文章</p>
+<p>https://mp.weixin.qq.com/s?__biz=MzkzNjMxNDM0Mg==&amp;mid=2247483876&amp;idx=1&amp;sn=b71f016be9f345699efcbffdc27b626f&amp;chksm=c2a1d56df5d65c7bbee6e1052d0405eab5cb6dbb98bd549459b83b5a2ab6b530cd078ca5398e&amp;token=229680544&amp;lang=zh_CN#rd</p>
+</blockquote>
+<h3 id="0x01">0x01 固定证据<a class="headerlink" href="index.html#0x01" title="Permanent link">&para;</a></h3>
+<p>在发生任何安全事件时，确定安全事件真实存在以后，第一步都建议固定证据，固定证据一般有以下几种类型，受害单位可以根据实际需求选择</p>
+<ul>
+<li>系统快照 - 一般云环境比较方便这么做</li>
+<li>磁盘取证</li>
+<li>针对性取证 - 例如日志文件、网络信息、数据库等</li>
+<li>内存取证</li>
+</ul>
+<h4 id="_1">系统快照<a class="headerlink" href="index.html#_1" title="Permanent link">&para;</a></h4>
+<p>这种主要是云环境或虚拟化环境比较方便，目前似乎这类方式取证出来的内容都会丢失内存信息，属于是关机-快照-导出</p>
+<p>虚拟机软件似乎支持例如暂停、冻结等功能，具体根据实际情况决定</p>
+<h4 id="_2">磁盘取证<a class="headerlink" href="index.html#_2" title="Permanent link">&para;</a></h4>
+<p>磁盘取证有很多工具可以考虑</p>
+<ul>
+<li><code>dd</code></li>
+<li><code>FTK Imager</code></li>
+</ul>
+<h4 id="_3">针对性取证<a class="headerlink" href="index.html#_3" title="Permanent link">&para;</a></h4>
+<p>这部分推荐我们自己的 <strong>NOPTrace-Collector</strong></p>
+<blockquote>
+<p>https://github.com/Just-Hack-For-Fun/NOPTrace-Collector</p>
+</blockquote>
+<p>我们还推出了一套数字取证和应急响应规范，可以根据此规范自己开发取证程序</p>
+<blockquote>
+<p>https://github.com/Just-Hack-For-Fun/OpenForensicRules</p>
+</blockquote>
+<h4 id="_4">内存取证<a class="headerlink" href="index.html#_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li><code>DumpIt</code></li>
+<li><code>FTK Imager</code></li>
+</ul>
+<hr />
+<p>取证后，对证据进行分析时，需要先单独复制一份，保持所有安全人员分析的基础是相同的</p>
+<h3 id="0x02-dns">0x02 DNS 隧道<a class="headerlink" href="index.html#0x02-dns" title="Permanent link">&para;</a></h3>
+<h4 id="1">1. 原理<a class="headerlink" href="index.html#1" title="Permanent link">&para;</a></h4>
+<p>DNS隧道是一种利用域名系统（DNS）协议来传输数据的技术。它的原理是通过将数据编码为DNS查询或响应的有效载荷来传输数据，从而绕过了网络防火墙和安全设备对传统数据流量的检测和限制。</p>
+<p>DNS隧道的工作原理如下：</p>
+<ul>
+<li>
+<p>数据编码：要传输的数据被编码为DNS查询或响应的有效载荷。通常，数据会被分割成较小的块，并将其编码为域名或其他DNS字段的一部分。编码方法可以是基于文本的编码（如Base64）或其他自定义编码方案。</p>
+</li>
+<li>
+<p>DNS查询/响应：编码后的数据被放置在DNS查询或响应中的有效载荷部分。对于查询类型的DNS隧道，客户端发送DNS查询请求到DNS服务器，有效载荷中包含了编码后的数据。对于响应类型的DNS隧道，DNS服务器将数据编码后包含在DNS响应中返回给客户端。</p>
+</li>
+<li>
+<p>DNS解析与提取：接收方接收到DNS查询或响应后，会解析其中的有效载荷，并提取出编码的数据。解析和提取过程通常是通过特定的DNS隧道工具或脚本来完成的。</p>
+</li>
+<li>
+<p>数据重组和处理：接收方将提取到的数据进行解码和重组，以还原原始数据。这些数据可以是任何类型的，例如文件、命令、消息等。接收方根据应用程序的需要对数据进行处理。</p>
+</li>
+</ul>
+<h4 id="2">2. 常见工具<a class="headerlink" href="index.html#2" title="Permanent link">&para;</a></h4>
+<p>常见的 DNS 隧道工具</p>
+<ul>
+<li><a href="https://github.com/iagox86/dnscat2">dnscat2</a> 已经至少两年没有更新</li>
+<li><a href="https://github.com/lukebaggett/dnscat2-powershell">dnscat2 (Powershell 版)</a>  目前已经归档</li>
+<li><a href="https://code.kryo.se/iodine/">iodine</a></li>
+<li><a href="https://github.com/Octoberfest7/DNS_Tunneling">DNS_Tunneling</a></li>
+<li><a href="https://www.cobaltstrike.com/">CobaltStrike</a></li>
+<li><a href="https://www.metasploit.com/">Metasploit-Framework</a></li>
+</ul>
+<blockquote>
+<p>DNS 隧道工具演示可以参考知识点附录 -&gt; 0x06 CobaltStrike DNS 隧道演示</p>
+</blockquote>
+<h4 id="3">3. 常见特征<a class="headerlink" href="index.html#3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>可能会在受害端创建一块新的网卡</li>
+<li>DNS 流量会有明显增加<ul>
+<li>请求域名较为单一</li>
+<li>请求频繁</li>
+</ul>
+</li>
+<li>
+<p>可能会出现不常用的解析记录的DNS数据包</p>
+<ul>
+<li><code>TXT</code> 记录</li>
+<li><code>AAAA</code> 记录</li>
+</ul>
+</li>
+<li>
+<p>可能会出现长度较长的请求</p>
+</li>
+<li>可能出现内容明显加密的请求</li>
+</ul>
+<blockquote>
+<p>更多特征可以学习以下文章</p>
+<p>https://zhuanlan.zhihu.com/p/143220945</p>
+</blockquote>
+<h3 id="0x03-icmp">0x03 ICMP 隧道<a class="headerlink" href="index.html#0x03-icmp" title="Permanent link">&para;</a></h3>
+<h4 id="1_1">1. 原理<a class="headerlink" href="index.html#1_1" title="Permanent link">&para;</a></h4>
+<p>ICMP隧道（ICMP Tunneling）是一种将其他协议的数据封装在ICMP报文中进行传输的技术。它通过利用ICMP协议的特性，将非ICMP流量伪装成ICMP报文，以达到绕过防火墙或过滤器的目的。</p>
+<p>ICMP是Internet控制消息协议，通常用于网络设备之间传递控制、错误和诊断信息。ICMP报文通常包含有关网络连接性和状态的信息，例如ping命令所使用的回显请求和回显应答消息。</p>
+<p>ICMP隧道的技术原理如下：</p>
+<ul>
+<li>
+<p>封装：在发送端，非ICMP流量（例如TCP、UDP或其他协议的数据包）被封装在ICMP报文的数据字段中。ICMP报文的类型和代码字段通常被设置为合法的值，以使其看起来像是合法的ICMP消息。</p>
+</li>
+<li>
+<p>传输：经过封装后的ICMP报文被发送到目标主机。由于ICMP通常允许通过防火墙或过滤器，因此可以使用ICMP隧道绕过这些网络安全设备。</p>
+</li>
+<li>
+<p>解封装：在接收端，目标主机接收到ICMP报文，然后解析出封装的非ICMP流量。解封装后的数据被递交给相应的协议栈进行处理，如TCP或UDP。</p>
+</li>
+</ul>
+<h4 id="2_1">2. 常见工具<a class="headerlink" href="index.html#2_1" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="https://github.com/esrrhs/pingtunnel">Pingtunnel</a></li>
+</ul>
+<h4 id="3_1">3. 常见特征<a class="headerlink" href="index.html#3_1" title="Permanent link">&para;</a></h4>
+<p>Windows 上常见的 <code>icmp</code> 包主要就是 <code>ping</code>, 我们尝试 <code>ping</code> 一下百度，只一下</p>
+<p><img alt="image-20231230232507257" src="../images/ea9b8e46492023-12-30-152508.png" /></p>
+<p><img alt="image-20231230232543848" src="../images/2fa7f150f22023-12-30-152544.png" /></p>
+<p>可以看到，默认的 <code>ping</code> 包大小一定时内部内容是固定的，简单来说就是使用小写字母填充，而隧道正是利用数据段，下面看一段 <code>ICMP</code> 隧道的数据包</p>
+<p><img alt="image-20231231005249230" src="../images/63403c7e532023-12-30-174958.png" /></p>
+<p>主要特征如下：</p>
+<ul>
+<li>向单一目标发<code>ICMP</code> 包频率高</li>
+<li><code>ICMP</code> 数据包一般大于 <code>Windows</code> 平台默认的长度</li>
+<li>发送内容可以看出非 <code>Windows</code> 平台默认的 <code>ping</code> 请求</li>
+</ul>
+<blockquote>
+<p>ICMP 隧道演示可以查看 知识点附录  -&gt; 0x07 Pingtunnel ICMP隧道演示</p>
+</blockquote>
+<h3 id="0x04-tcp">0x04 TCP 隧道<a class="headerlink" href="index.html#0x04-tcp" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>这里不再单独设置SSL/TLS 隧道，都放在 <code>TCP</code> 隧道里</p>
+</blockquote>
+<h4 id="1_2">1. 原理<a class="headerlink" href="index.html#1_2" title="Permanent link">&para;</a></h4>
+<p>TCP隧道是一种将TCP流量封装在另一个协议的数据包中进行传输的技术。它的原理可以简单概括为以下几个步骤：</p>
+<ul>
+<li>
+<p>建立隧道端点：在隧道的源端和目的端分别建立隧道的端点。源端是发送方，目的端是接收方。</p>
+</li>
+<li>
+<p>封装数据包：在源端，将要通过隧道传输的TCP数据包封装在另一个协议的数据包中。封装后的数据包中，原始的TCP数据包成为内部数据，称为"payload"。</p>
+</li>
+<li>
+<p>发送数据包：封装后的数据包通过底层网络传输到目的端。通常，封装后的数据包会经过一系列的路由器、交换机等网络设备。</p>
+</li>
+<li>
+<p>解封数据包：在目的端，接收到封装后的数据包后，进行解封操作。将内部的TCP数据包提取出来，恢复原始的数据。</p>
+</li>
+<li>
+<p>传递数据：解封后的TCP数据包可以被目的端的应用程序处理，正常地进行TCP通信。</p>
+</li>
+</ul>
+<p>通过这种方式，TCP隧道可以在不同网络环境中传输TCP流量，绕过网络限制、防火墙或过滤器等。它可以用于建立安全连接（如VPN隧道），进行远程访问，或在特殊需求下隐藏真实的TCP流量。</p>
+<p>需要注意的是，TCP隧道的实现可能涉及加密、认证和数据完整性等安全机制，以确保隧道中的数据传输的安全性和可靠性</p>
+<h4 id="2_2">2. 常见工具<a class="headerlink" href="index.html#2_2" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><a href="https://www.stunnel.org/">stunnel</a></p>
+</li>
+<li>
+<p><a href="https://github.com/hotnops/gtunnel">gtunnel</a></p>
+</li>
+<li>
+<p><a href="https://eternallybored.org/misc/netcat/">nc</a></p>
+</li>
+<li>
+<p><a href="https://nmap.org/ncat/">ncat</a></p>
+</li>
+<li>
+<p><a href="https://linux.die.net/man/1/socat">socat</a> (官网不知为何清空了内容)</p>
+</li>
+<li>
+<p><a href="https://gofrp.org/zh-cn/">frp</a></p>
+</li>
+<li>
+<p><a href="https://rootkiter.com/EarthWorm/">earthworm</a>  在很早以前就已经清空了项目，但是现在使用的还是不少</p>
+</li>
+<li>
+<p><a href="https://github.com/EddieIvan01/iox">iox</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Dliv3/Venom/">Venom</a></p>
+</li>
+<li>
+<p><a href="https://github.com/ph4ntonn/Stowaway">Stowaway</a></p>
+</li>
+<li>
+<p><a href="https://ehang-io.github.io/nps/#/">nps</a></p>
+</li>
+<li>
+<p><a href="https://shadowsocks.org/">shadowsocks</a></p>
+</li>
+<li>
+<p><a href="https://xtls.github.io/">Project X</a></p>
+</li>
+<li>
+<p><a href="https://support.anydesk.com/zh-cn/knowledge/tcp-tunneling">AnyDesk</a></p>
+</li>
+<li>
+<p><a href="https://github.com/Jrohy/trojan">trojan</a></p>
+</li>
+<li>
+<p><a href="https://github.com/wangyu-/udp2raw">Udp2raw</a> 这个工具是将UDP伪装成 <code>TCP/ICMP</code> ，这里也算是一种<code>TCP</code>隧道吧，用来绕过禁止UDP协议的防火墙</p>
+</li>
+</ul>
+<p>TCP 隧道的工具太多了，基于原版魔改的也多</p>
+<h4 id="3_2">3. 常见特征<a class="headerlink" href="index.html#3_2" title="Permanent link">&para;</a></h4>
+<p>整个网络世界几乎都是基于 TCP 的了，如果想从其中找到什么特征是比较困难的</p>
+<ul>
+<li>这些工具中部分是带有代理功能的，从端口监听上可能发现异常端口</li>
+<li>部分工具流量有特征字符，尤其是首次连接的时候，但是应急的时间基本不会在首次连接时，所以得依靠流量设备</li>
+<li>部分工具存在配置文件，当然这是可以魔改的</li>
+<li>没有配置文件的工具启动参数都有明显异常，当然这也是可以魔改的</li>
+</ul>
+<p>这里就要吐槽一下了，设计一款像 <code>CobaltStrike</code> 这种可以配置后生成二进制程序的多好，说不定可以直接做免杀</p>
+<h3 id="0x05-udp">0x05 UDP 隧道<a class="headerlink" href="index.html#0x05-udp" title="Permanent link">&para;</a></h3>
+<p>以前大家对 <code>UDP</code> 的评价是快但不稳，但是现在 <code>HTTP/3</code> 都是使用基于 <code>UDP</code> 的协议的 <code>QUIC</code> 协议来完成了，所以基于 <code>UDP</code> 协议的隧道也可能会越来越成熟，当然这可能需要开发者自己进行一些实现</p>
+<h4 id="1_3">1. 原理<a class="headerlink" href="index.html#1_3" title="Permanent link">&para;</a></h4>
+<p>UDP（User Datagram Protocol）隧道是一种将其他协议的数据包通过UDP封装并在UDP数据报中进行传输的技术。UDP隧道的原理可以简要概括如下：</p>
+<ul>
+<li>
+<p>封装：在发送端，原始数据包（例如TCP数据包、IP数据包等）被封装在UDP数据报中。UDP数据报的格式通常包括源IP地址、目标IP地址、源端口号、目标端口号以及封装的原始数据。</p>
+</li>
+<li>
+<p>传输：封装后的UDP数据报通过网络传输。由于UDP是一种无连接的协议，它不会像TCP那样保证可靠的数据传输。UDP隧道可能会面临丢包、乱序等传输问题。</p>
+</li>
+<li>
+<p>解封装：在接收端，UDP数据报被接收并解封装，以还原原始数据包。解封装后的数据可以被传递给相应的协议栈进行处理。</p>
+</li>
+</ul>
+<p>UDP隧道的使用场景包括以下几个方面：</p>
+<ul>
+<li>穿越防火墙和NAT：由于UDP协议相对于TCP协议更容易穿越防火墙和NAT设备，UDP隧道可以用于在防火墙或NAT之间建立通信通道，以便绕过网络限制。</li>
+<li>加密和隐匿通信：通过在UDP数据报中封装其他协议的数据，可以实现对通信内容的加密和隐匿，从而提供一定程度的安全性和隐私保护。</li>
+<li>绕过流量限制：某些网络环境可能对特定协议或端口的流量进行限制，通过将流量封装在UDP数据报中，可以绕过这种限制。</li>
+<li>VoIP和实时流媒体：UDP隧道在VoIP和实时流媒体应用中常用，因为UDP协议适合传输对实时性要求较高的数据，如音频和视频。</li>
+</ul>
+<h4 id="2_3">2. 常见工具<a class="headerlink" href="index.html#2_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="https://nmap.org/ncat/">ncat</a></li>
+<li><a href="https://linux.die.net/man/1/socat">socat</a> (官网不知为何清空了内容)</li>
+<li><a href="https://code.kryo.se/iodine/">iodine</a> 之前介绍的 <code>DNS</code> 隧道的工具</li>
+<li><a href="https://openvpn.net/community-downloads/">OpenVPN</a></li>
+<li><a href="https://www.wireguard.com/install/">WireGuard</a></li>
+<li>FOU 隧道，需要一定的动手能力</li>
+</ul>
+<h4 id="3_3">3. 常见特征<a class="headerlink" href="index.html#3_3" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p>短时间出现 <code>UDP</code>流量激增</p>
+</li>
+<li>
+<p>部分工具可能会创建网卡</p>
+</li>
+</ul>
+<h3 id="0x06-kcp">0x06 KCP 隧道<a class="headerlink" href="index.html#0x06-kcp" title="Permanent link">&para;</a></h3>
+<p><code>KCP</code> 协议就是一种基于 <code>UDP</code> 协议的可靠实现，部分游戏采用 <code>KCP</code> 来提高流畅性，做网络加速</p>
+<h4 id="1_4">1. 原理<a class="headerlink" href="index.html#1_4" title="Permanent link">&para;</a></h4>
+<p>KCP（KCP Protocol）隧道的原理基于KCP协议本身，它使用UDP作为传输层协议，并通过KCP协议进行数据的封装和传输。以下是KCP隧道的基本原理：</p>
+<ol>
+<li>KCP协议封装: KCP隧道首先将要传输的数据进行封装。KCP协议对数据进行分段，并为每个数据段添加序列号、时间戳等信息。这些信息用于保证数据传输的可靠性和顺序性。</li>
+<li>UDP传输: 封装后的数据通过UDP协议进行传输。UDP是一种无连接的传输协议，它提供了较低的传输延迟和更好的性能，适用于实时通信和快速数据传输。</li>
+<li>接收端解封装: 接收端收到UDP数据包后，进行KCP协议的解封装。它解析数据段的序列号和时间戳信息，并根据KCP协议的机制进行数据包的排序、丢包检测和重传处理。</li>
+<li>重传和拥塞控制: 如果接收端检测到数据包丢失或乱序，KCP协议会触发重传机制，发送端会重新发送丢失的数据包。同时，KCP还实现了拥塞控制机制，根据网络状况动态调整发送窗口和拥塞窗口大小，以避免过度拥塞。</li>
+<li>应用层处理: 解封装后的数据交给上层应用进行处理。这可能涉及数据的解密、解压缩以及应用特定的处理逻辑。</li>
+</ol>
+<p>通过KCP隧道，可以在不可靠的UDP传输上实现可靠的数据传输，提供较低的延迟和较高的吞吐量。KCP隧道通常用于加密、加速和稳定UDP流量的传输，适用于游戏、实时流媒体、远程访问等各种应用场景。</p>
+<h4 id="2_4">2. 常见工具<a class="headerlink" href="index.html#2_4" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="https://github.com/xtaci/kcptun">kcptun</a></li>
+<li><a href="https://github.com/vzex/dog-tunnel">Dog Tunnel</a></li>
+<li><a href="https://www.v2ray.com/">V2ray</a></li>
+<li><a href="https://gofrp.org/zh-cn/">frp</a></li>
+</ul>
+<blockquote>
+<p>更多 <code>KCP</code> 实现大家可以参考以下文档</p>
+<p>https://github.com/skywind3000/kcp</p>
+</blockquote>
+<h4 id="3_4">3. 常见特征<a class="headerlink" href="index.html#3_4" title="Permanent link">&para;</a></h4>
+<p><code>KCP</code> 隧道最大的特征就是使用了 <code>KCP</code> 协议，目前<code>KCP</code> 协议没有应用的那么广，当然了，如果你是游戏服务器，那还是有可能的，但这并不是最大的问题</p>
+<p>目前 <code>KCP</code> 隧道比较严重的问题还是 <code>Wireshark</code> 无法很好地识别 <code>KCP</code> 协议</p>
+<blockquote>
+<p>KCP 隧道演示部分可以查看 知识点附录 -&gt; 0x08 kcptun KCP隧道演示</p>
+</blockquote>
+<h3 id="0x07-quic">0x07 QUIC 隧道<a class="headerlink" href="index.html#0x07-quic" title="Permanent link">&para;</a></h3>
+<h4 id="1_5">1. 原理<a class="headerlink" href="index.html#1_5" title="Permanent link">&para;</a></h4>
+<p>QUIC（Quick UDP Internet Connections）隧道是一种基于UDP的传输协议，用于提供安全、可靠和高效的通信。QUIC隧道的原理如下：</p>
+<ol>
+<li>建立连接: QUIC隧道的建立是通过客户端和服务器之间的握手过程完成的。客户端和服务器之间首先通过UDP通信建立初始连接。在初始连接中，双方交换握手数据包，包括加密信息、协议版本、连接参数等。</li>
+<li>加密和鉴权: QUIC隧道使用TLS（Transport Layer Security）进行加密和鉴权。在握手过程中，客户端和服务器会协商密钥和加密算法，并进行身份验证。这确保了通信的机密性和完整性。</li>
+<li>多路复用: QUIC隧道支持多路复用，即在同一个UDP连接上可以同时传输多个数据流。这意味着多个应用程序或服务可以共享同一个QUIC连接，提高了网络利用率和性能。</li>
+<li>拥塞控制: QUIC隧道内置了拥塞控制机制，用于监测网络的拥塞程度，并相应地调整数据传输的速率。通过动态调整发送速率和接收确认，QUIC可以在网络拥塞情况下保持良好的性能。</li>
+<li>快速重传和重传控制: QUIC隧道具有快速重传和重传控制机制，用于处理丢包和数据传输错误。当发生丢包时，QUIC会快速重传丢失的数据包，而无需等待超时。此外，QUIC还使用前向纠错和ECN（Explicit Congestion Notification）等技术来提高数据传输的可靠性。</li>
+<li>流量控制: QUIC隧道支持流量控制，以确保发送方和接收方之间的数据传输平衡。通过动态调整数据发送速率和接收窗口大小，QUIC可以避免发送方过载和接收方溢出。</li>
+</ol>
+<p>总体而言，QUIC隧道通过使用UDP协议和内置的机制，如加密、多路复用、拥塞控制和快速重传等，提供了快速、高效、安全和可靠的通信。它在网络环境不稳定或存在阻塞的情况下表现出色，并被广泛用于提供实时通信、流媒体传输和移动应用等场景。</p>
+<h4 id="2_5">2. 常用工具<a class="headerlink" href="index.html#2_5" title="Permanent link">&para;</a></h4>
+<ul>
+<li><a href="https://github.com/kungze/quic-tun">quic-tun</a></li>
+<li><a href="https://gost.run/">gost</a> 这工具支持非常多的协议，多到令人发指</li>
+<li>http/3</li>
+</ul>
+<h4 id="3_5">3. 特征<a class="headerlink" href="index.html#3_5" title="Permanent link">&para;</a></h4>
+<p>由于目前 <code>HTTP/3</code> 还应用的不是很广泛，所以主要特征为短时间、单一目标、大量 <code>QUIC</code> 协议数据包(可能还包含UDP协议包)以，除此之外就是工具的特征了</p>
+<blockquote>
+<p>QUIC 隧道演示部分可以查看 知识点附录 -&gt; 0x09 gost QUIC隧道演示</p>
+</blockquote>
+<h3 id="0x08-web">0x08 Web 隧道<a class="headerlink" href="index.html#0x08-web" title="Permanent link">&para;</a></h3>
+<p>这里 Web 隧道是指基于网页脚本的隧道以及通过web相关协议搭建隧道，至于端口复用、篡改web服务器那种不在此范围内</p>
+<h4 id="1_6">1. 原理<a class="headerlink" href="index.html#1_6" title="Permanent link">&para;</a></h4>
+<p>Web隧道是一种通过HTTP或HTTPS协议在网络上建立起隧道连接的技术，允许通过隧道将其他协议的流量（如TCP、UDP等）封装在HTTP或HTTPS请求中进行传输。Web隧道的原理如下：</p>
+<ol>
+<li><strong>建立HTTP/HTTPS连接</strong>: Web隧道的第一步是建立HTTP或HTTPS连接。客户端通过发送HTTP请求或HTTPS握手请求与服务器建立起连接。这个连接通常是基于标准的HTTP或HTTPS协议，使用TCP作为传输协议。</li>
+<li><strong>封装其他协议的流量</strong>: 一旦HTTP/HTTPS连接建立成功，客户端可以将其他协议的数据封装在HTTP请求的正文（body）中。可以使用不同的封装方式，如将原始数据直接作为HTTP请求的内容传输，或者将数据进行分割和编码后再传输。</li>
+<li><strong>请求转发和响应解析</strong>: 客户端将封装好的数据发送给服务器，服务器接收到请求后解析HTTP请求，提取出封装的数据。服务器可以根据数据的类型和目标协议进行相应的处理，例如将TCP数据转发给指定的TCP服务器。</li>
+<li><strong>数据传输和转发</strong>: 服务器收到封装的数据后，根据目标协议进行相应的数据传输。对于TCP数据，服务器可以将数据转发给指定的TCP服务器；对于UDP数据，服务器可以将数据封装成UDP包并发送给指定的UDP服务器。这样，通过HTTP/HTTPS请求和响应，客户端和服务器之间可以进行数据传输。</li>
+<li><strong>响应返回和解封装</strong>: 服务器收到目标协议的响应后，将响应数据封装在HTTP响应的正文中，并将响应发送给客户端。客户端收到响应后，解析HTTP响应，提取出封装的数据，并根据需要进行解封装，恢复为原始的协议数据。</li>
+</ol>
+<p>总体而言，Web隧道利用HTTP或HTTPS协议作为载体，在网络上建立起隧道连接，将其他协议的流量封装在HTTP请求和响应中进行传输。这种技术可以绕过网络防火墙或代理的限制，提供一种灵活的方式来传输不同协议的数据。但是请注意，Web隧道可能会面临一些安全和性能方面的考虑，因此在使用时需要进行适当的配置和评估。</p>
+<h4 id="2_6">2. 常见工具<a class="headerlink" href="index.html#2_6" title="Permanent link">&para;</a></h4>
+<ul>
+<li>
+<p><a href="https://github.com/sensepost/reGeorg">reGeorg</a></p>
+</li>
+<li>
+<p><a href="https://github.com/L-codes/Neo-reGeorg">Neo-reGeorg</a></p>
+</li>
+</ul>
+<h4 id="3_6">3. 常见特征<a class="headerlink" href="index.html#3_6" title="Permanent link">&para;</a></h4>
+<ul>
+<li>web 目录存在异常文件</li>
+<li>文件中存在关键字</li>
+<li>流量中存在部分关键字</li>
+</ul>
+<p>可以通过各种 <code>webshell</code> 检测工具进行检测</p>
+<h3 id="0x09">0x09 隧道处置流程<a class="headerlink" href="index.html#0x09" title="Permanent link">&para;</a></h3>
+<p>上面的内容介绍了隧道的特征、工具等，处理隧道最难的部分就是找到隧道的进程，尤其是 ICMP/DNS 这类隧道，我们既然来处理隧道，至少我们应该知道的是隧道对端的IP地址</p>
+<p>所以接下来的处置就是根据IP地址，找出与该IP地址通信的进程，推荐两种方法： </p>
+<ul>
+<li>Microsoft Message Analyzer </li>
+<li>Netsh + Wireshark </li>
+</ul>
+<p>详细实验可以参照我们公众号的文章</p>
+<blockquote>
+<p>https://mp.weixin.qq.com/s/iDT1NfkLHjkkpywGx_QiXQ</p>
+</blockquote>
+<h4 id="1-mma">1. MMA<a class="headerlink" href="index.html#1-mma" title="Permanent link">&para;</a></h4>
+<p>MMA 是微软官方开发的，已经停止开发了，但依旧可以使用</p>
+<p><img alt=" " src="../images/333d0817be2024-07-07-143959.png" /></p>
+<p><img alt=" " src="../images/e327f2f3a52024-07-07-144018.png" /></p>
+<p>点击开始本地追踪</p>
+<p><img alt=" " src="../images/d3f25b53822024-07-07-144131.png" /></p>
+<p>输入过滤条件后，可以直接筛选出相关的流量，现在我们看看能不能找到进程id</p>
+<p><img alt=" " src="../images/6772dbbc0b2024-07-07-144130.png" /></p>
+<p><img alt=" " src="../images/44e03a42bb2024-07-07-144129.png" /></p>
+<p>默认好像看不出什么，就是分析了 ICMP 数据包，我们点击上方的 Tools 调出其他 details 界面</p>
+<p><img alt=" " src="../images/b98c97e4fc2024-07-07-144133.png" /></p>
+<p><img alt=" " src="../images/10ea2ce43f2024-07-07-144128.png" /></p>
+<p><img alt=" " src="../images/d41faaae2b2024-07-07-144132.png" /></p>
+<p>成功找到进程id以及对应的启动命令</p>
+<h4 id="2-netsh">2. Netsh<a class="headerlink" href="index.html#2-netsh" title="Permanent link">&para;</a></h4>
+<p>Netsh（Network Shell）是Windows操作系统中一个强大的命令行工具，主要用于配置和管理网络设置。这个工具允许用户通过命令行界面或脚本文件来查看、修改和故障排查各种网络相关的配置</p>
+<p>启动网络追踪功能(以管理员权限运行)</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="index.html#__codelineno-0-1"></a>netsh<span class="w"> </span>trace<span class="w"> </span>start<span class="w"> </span><span class="nv">persistent</span><span class="o">=</span>yes<span class="w"> </span><span class="nv">capture</span><span class="o">=</span>yes<span class="w"> </span><span class="nv">tracefile</span><span class="o">=</span>.<span class="se">\i</span>cmp_capture.etl
+</code></pre></div>
+<p><img alt=" " src="../images/042f0cb6b42024-07-07-144301.png" /></p>
+<p>此时开启抓包，配合流量设备，我们觉得抓到了相关数据包后，停止抓包</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="index.html#__codelineno-1-1"></a>netsh<span class="w"> </span>trace<span class="w"> </span>stop
+</code></pre></div>
+<p><img alt=" " src="../images/168a94318a2024-07-07-144302.png" /></p>
+<p>我们需要将 <code>.etl</code> 格式的包转化为 <code>Wireshark</code> 能够解析的包，这需要 <code>etl2pcapng.exe</code></p>
+<blockquote>
+<p>https://github.com/microsoft/etl2pcapng</p>
+</blockquote>
+<p>命令非常简单</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="index.html#__codelineno-2-1"></a>etl2pcapng.exe<span class="w"> </span><span class="k">in</span>.etl<span class="w"> </span>out.pcapng
+</code></pre></div>
+<p><img alt=" " src="../images/5cb60b9e662024-07-07-144303.png" /></p>
+<p>将上述文件拿回本地，使用 Wireshark 打开</p>
+<p><img alt=" " src="../images/40ffe0a7cb2024-07-07-144337.png" /></p>
+<p>此时通过过滤可以看到这些通信流量，包的最上面有一个 <code>Packet comments</code> ，我们点击看一下内容是什么</p>
+<p><img alt=" " src="../images/bdec19dbf82024-07-07-144336.png" /></p>
+<p>这里面备注了发送给请求数据包的 pid 以及 tid，这样我们就找到了恶意进程</p>
+<h4 id="3_7">3. 常规处置<a class="headerlink" href="index.html#3_7" title="Permanent link">&para;</a></h4>
+<p>接下来的处置就按照挖矿病毒或者远控后门章节的处置办法进行处置就好</p>
+<div style="page-break-after: always;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 非持续性事件">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                非持续性事件
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/" class="md-footer__link md-footer__link--next" aria-label="下一页: badusb 投毒事件">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                badusb 投毒事件
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 NOP Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.expand", "navigation.sections", "navigation.instant", "search.suggest", "search.highlight", "search.share", "content.code.select", "content.code.annotate", "content.code.download", "content.code.edit", "content.code.run", "content.code.tabs", "content.code.fold", "content.code.linenumbers", "content.code.sync", "content.images.lazy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>

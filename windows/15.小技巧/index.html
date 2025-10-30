@@ -1,0 +1,1802 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Linux 和 Windows 应急响应技术手册">
+      
+      
+        <meta name="author" content="NOP Team">
+      
+      
+        <link rel="canonical" href="http://book.noptrace.com/windows/15.%E5%B0%8F%E6%8A%80%E5%B7%A7/">
+      
+      
+        <link rel="prev" href="../14.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/">
+      
+      
+        <link rel="next" href="../16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/">
+      
+      
+      <link rel="icon" href="../../logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.15">
+    
+    
+      
+        <title>小技巧 - 网络安全应急响应手册 — NOPTeam</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="index.html#0x01" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-header__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            网络安全应急响应手册 — NOPTeam
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              小技巧
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="分享" aria-label="分享" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Linux 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-tabs__link">
+          
+  
+  
+  Windows 应急响应手册
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../" title="网络安全应急响应手册 — NOPTeam" class="md-nav__button md-logo" aria-label="网络安全应急响应手册 — NOPTeam" data-md-component="logo">
+      
+  <img src="../../logo.png" alt="logo">
+
+    </a>
+    网络安全应急响应手册 — NOPTeam
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    首页
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    Linux 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Linux 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/3.%E5%A4%84%E7%BD%AE%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    处置前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/4.%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    注意事项
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/5.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/6.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/7.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/8.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/10.%E6%81%B6%E6%84%8F%E8%BD%AF%E4%BB%B6%E5%8C%85%E4%BE%9B%E5%BA%94%E9%93%BE%E6%94%BB%E5%87%BB/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    恶意软件包供应链攻
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/11.%E9%9A%A7%E9%81%93/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/12.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/14.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/15.%E5%B0%8F%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../linux/16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Windows 应急响应手册
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Windows 应急响应手册
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../0.%E5%B0%81%E9%9D%A2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    封面
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../1.%E7%AE%80%E4%BB%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    简介
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2.%E6%9B%B4%E6%96%B0%E6%97%A5%E8%AE%B0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    更新日记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../3.%E4%BA%8B%E5%89%8D%E5%87%86%E5%A4%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    事前准备
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../4.%E6%8C%96%E7%9F%BF%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    挖矿病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../5.%E8%BF%9C%E6%8E%A7%E5%90%8E%E9%97%A8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    远控后门
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../6.%E5%8B%92%E7%B4%A2%E7%97%85%E6%AF%92/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    勒索病毒
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../7.%E6%9A%B4%E5%8A%9B%E7%A0%B4%E8%A7%A3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    暴力破解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../8.%E9%92%93%E9%B1%BC%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    钓鱼事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9.%E9%9D%9E%E6%8C%81%E7%BB%AD%E6%80%A7%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    非持续性事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10.%E9%9A%A7%E9%81%93%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    隧道事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11.badusb%20%E6%8A%95%E6%AF%92%E4%BA%8B%E4%BB%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    badusb 投毒事件
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12.MSSQL%20%E4%BA%8B%E4%BB%B6%E6%8E%92%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MSSQL 事件排查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13.%E5%96%84%E5%90%8E%E9%98%B6%E6%AE%B5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    善后阶段
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../14.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常规安全检查
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="index.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    小技巧
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 查找文件
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x01 查找文件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-everything" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Everything
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. dir
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3-forfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. forfiles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 确定系统相关信息
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 内存中搜索字符串
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 查找文件占用小工具
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x04 查找文件占用小工具">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-iobit-unlocker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. IObit Unlocker
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 内网传输文件
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识点附录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../17.%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    常见问题的解决方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+  
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x01" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x01 查找文件
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x01 查找文件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-everything" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Everything
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#2-dir" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. dir
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#3-forfiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. forfiles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="index.html#4-powershell" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Powershell
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x02" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x02 确定系统相关信息
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x03" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x03 内存中搜索字符串
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x04" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x04 查找文件占用小工具
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="0x04 查找文件占用小工具">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="index.html#1-iobit-unlocker" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. IObit Unlocker
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="index.html#0x05" class="md-nav__link">
+    <span class="md-ellipsis">
+      0x05 内网传输文件
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>小技巧</h1>
+
+<h3 id="0x01">0x01 查找文件<a class="headerlink" href="index.html#0x01" title="Permanent link">&para;</a></h3>
+<h4 id="1-everything">1. Everything<a class="headerlink" href="index.html#1-everything" title="Permanent link">&para;</a></h4>
+<p>Windows 部分机制可以用来快速查找文件，比较常用的工具就是 <code>everything</code></p>
+<blockquote>
+<p>https://www.voidtools.com/zh-cn/</p>
+</blockquote>
+<p>便携版直接打开就可以，需要管理员权限</p>
+<p><img alt="image-20231231232202306" src="../images/1a507dc3772023-12-31-154554.png" /></p>
+<h5 id="1">1) 查找特定类型的文件<a class="headerlink" href="index.html#1" title="Permanent link">&para;</a></h5>
+<p>视图 -&gt; 筛选器</p>
+<p><img alt="image-20240305154205407" src="../images/688ea9404c2024-03-05-074207.png" /></p>
+<p><img alt="image-20240305154316199" src="../images/7bf660ccb62024-03-05-074317.png" /></p>
+<p><img alt="image-20240305154816277" src="../images/fb285a07e52024-03-05-074817.png" /></p>
+<p>这里可以寻找我们想要类型的文件，当然，大家也可以通过通配符+文件后缀的方式进行筛选</p>
+<p><img alt="image-20240305154844568" src="../images/28d13337782024-03-05-074846.png" /></p>
+<h5 id="2">2) 根据正则表达式查找文件<a class="headerlink" href="index.html#2" title="Permanent link">&para;</a></h5>
+<p>以匹配一个 Python 安装包为例</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="index.html#__codelineno-0-1"></a>python-\d+\.\d+\.\d+-amd64\.exe
+</code></pre></div>
+<p><img alt="image-20240305162952066" src="../images/759fba3be52024-03-05-082953.png" /></p>
+<p>搜索 -&gt; 使用正则表达式</p>
+<p><img alt="image-20240305162855925" src="../images/76fb8d5df52024-03-05-082857.png" /></p>
+<p><img alt="image-20240305162934866" src="../images/b301c940c02024-03-05-082936.png" /></p>
+<h5 id="3">3) 根据文件内容查找文件<a class="headerlink" href="index.html#3" title="Permanent link">&para;</a></h5>
+<p>搜索 -&gt; 高级搜索</p>
+<p><img alt="image-20240305163552717" src="../images/d5a169f4102024-03-05-083554.png" /></p>
+<p><img src="../images/041eb0411f2024-03-05-083712.png" alt="image-20240305163710569" style="zoom:50%;" /></p>
+<p>高级搜索中包含很多选项，我们可以按照实际情况进行勾选，这里在 <code>文件内容中包含的单词或短语(I)</code>处填入要检索的文件中包含的内容</p>
+<p><img alt="image-20240305163904264" src="../images/b71b87475b2024-03-05-083905.png" /></p>
+<p>请注意，这种搜索时间可能比较长，需要等待</p>
+<h5 id="4">4) 根据时间筛选文件<a class="headerlink" href="index.html#4" title="Permanent link">&para;</a></h5>
+<p>默认并没有这个搜索和筛选选项，不过可以通过添加栏目的方式“曲线救国”</p>
+<p><img alt="image-20240305164724091" src="../images/c68ccb8c982024-03-05-084725.png" /></p>
+<p>这里以创建时间为例</p>
+<p><img alt="image-20240305165001923" src="../images/31645780922024-03-05-085003.png" /></p>
+<p>可以选择要查找的文件类型后再通过排序的方式查找符合创建时间的文件</p>
+<p>当然，也可以通过 everything 语法来实现或者直接采用后文的 <code>Powershell</code> 实现</p>
+<h5 id="5">5) 根据语法搜索<a class="headerlink" href="index.html#5" title="Permanent link">&para;</a></h5>
+<p>帮助 -&gt; 搜索语法</p>
+<p><img alt="image-20240305172723928" src="../images/01f232d11a2024-03-05-092725.png" /></p>
+<p><img alt="image-20240305172856020" src="../images/50d97841fc2024-03-05-092857.png" /></p>
+<blockquote>
+<p>语法列表详见 知识点附录 -&gt; 0x15 Everything 语法</p>
+<p>Everything 版本为 V1.4.1.1024 (x64)</p>
+</blockquote>
+<p>下面列几个可能用得上的:</p>
+<p>查找 web 路径中存在的 exe 程序</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="index.html#__codelineno-1-1"></a>C:\inetpub\wwwroot\ exe:
+</code></pre></div>
+<p><img alt="image-20240305173932630" src="../images/4c4fe6fbad2024-03-05-093934.png" /></p>
+<p>查找 web 路径中内容包含 <code>eval</code> 的文件</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="index.html#__codelineno-2-1"></a>C:\inetpub\wwwroot\ content:&quot;eval&quot;
+</code></pre></div>
+<p><img alt="image-20240305174359936" src="../images/83dd96af822024-03-05-094401.png" /></p>
+<p>查找在两个时间点内创建的文件</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="index.html#__codelineno-3-1"></a>dc:&gt;2024-03-05T17:00  dc:&lt;2024-03-05T17:10
+</code></pre></div>
+<p><img alt="image-20240305175208996" src="../images/d29e21d95e2024-03-05-095210.png" /></p>
+<p>更多语法大家可以根据知识点附录 -&gt; 0x15 Everything 语法进行了解</p>
+<h4 id="2-dir">2. dir<a class="headerlink" href="index.html#2-dir" title="Permanent link">&para;</a></h4>
+<p><code>dir</code> 可以用来查看目录中的文件，以下是两个使用场景</p>
+<p>1) 查找某个目录及其子目录下名为 <code>evil.exe</code> 的程序</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="index.html#__codelineno-4-1"></a>dir /s /b &quot;C:\目录路径\evil.exe&quot;
+</code></pre></div>
+<p>正常逻辑看似乎是在查找某个固定路径下的 <code>evil.exe</code> ，但实际上是查找这个目录及子目录，<strong>文件名称可以使用通配符，不然就写完整的文件名</strong></p>
+<p><img alt="image-20240305115518991" src="../images/3dfd5dc8ec2024-03-05-035519.png" /></p>
+<p>在整个操作系统中查找 <code>evil.exe</code> ，包含所有盘符中所有的目录</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="index.html#__codelineno-5-1"></a>for %d in (C D E F G H I J K L M N O P Q R S T U V W X Y Z) do @dir /s /b %d:\evil.exe 2&gt;nul
+</code></pre></div>
+<p><strong>文件名称同样可以使用通配符</strong></p>
+<p><img alt="image-20240305115916725" src="../images/4ad6f318992024-03-05-035918.png" /></p>
+<h4 id="3-forfiles">3. forfiles<a class="headerlink" href="index.html#3-forfiles" title="Permanent link">&para;</a></h4>
+<p>查找某个目录及其子目录下的 <code>evil.exe</code> (<strong>一定要注意目录不能以 \ 结尾</strong> )</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="index.html#__codelineno-6-1"></a>forfiles /p &quot;目录路径&quot; /s /m &quot;evil.exe&quot; /C &quot;cmd /c echo @PATH&quot;
+</code></pre></div>
+<p><img alt="image-20240305121950450" src="../images/d209bdabd82024-03-05-041952.png" /></p>
+<p>在整个操作系统中查找 <code>evil.exe</code> ，包含所有盘符中所有的目录</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="index.html#__codelineno-7-1"></a>for %d in (C D E F G H I J K L M N O P Q R S T U V W X Y Z) do @forfiles /p %d:\ /s /m &quot;evil.exe&quot; /c &quot;cmd /c if @isdir==FALSE echo @path&quot; 2&gt;nul
+</code></pre></div>
+<p><img alt="image-20240305122331316" src="../images/7e9dfc03382024-03-05-042332.png" /></p>
+<blockquote>
+<p>更多使用方法详见官方文档</p>
+<p>https://learn.microsoft.com/zh-cn/windows-server/administration/windows-commands/forfiles</p>
+</blockquote>
+<h4 id="4-powershell">4. Powershell<a class="headerlink" href="index.html#4-powershell" title="Permanent link">&para;</a></h4>
+<p>查找某个目录及其子目录下的 <code>evil.exe</code> </p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="index.html#__codelineno-8-1"></a><span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="s2">&quot;目录路径&quot;</span> <span class="n">-Filter</span> <span class="s2">&quot;文件名模式&quot;</span> <span class="n">-Recurse</span>
+</code></pre></div>
+<p><img alt="image-20240305165643971" src="../images/80a9ff19562024-03-05-085645.png" /></p>
+<p>也是可以使用通配符的</p>
+<p>在所有盘符中的所有目录中查找文件</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="index.html#__codelineno-9-1"></a><span class="nv">$drives</span> <span class="p">=</span> <span class="nb">Get-PSDrive</span> <span class="n">-PSProvider</span> <span class="n">FileSystem</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="index.html#__codelineno-9-2"></a>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="index.html#__codelineno-9-3"></a><span class="k">foreach</span> <span class="p">(</span><span class="nv">$drive</span> <span class="k">in</span> <span class="nv">$drives</span><span class="p">)</span> <span class="p">{</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="index.html#__codelineno-9-4"></a>    <span class="nv">$driveLetter</span> <span class="p">=</span> <span class="nv">$drive</span><span class="p">.</span><span class="n">Name</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="index.html#__codelineno-9-5"></a>    <span class="nv">$rootPath</span> <span class="p">=</span> <span class="nv">$drive</span><span class="p">.</span><span class="n">Root</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="index.html#__codelineno-9-6"></a>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="index.html#__codelineno-9-7"></a>    <span class="nv">$searchPath</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="n">-Path</span> <span class="nv">$rootPath</span> <span class="n">-ChildPath</span> <span class="s2">&quot;*&quot;</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="index.html#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="index.html#__codelineno-9-9"></a>    <span class="nb">Write-Output</span> <span class="s2">&quot;Searching in drive $driveLetter...&quot;</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="index.html#__codelineno-9-10"></a>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="index.html#__codelineno-9-11"></a>    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$searchPath</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-Filter</span> <span class="s2">&quot;evil.exe&quot;</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="index.html#__codelineno-9-12"></a>        <span class="nb">Write-Output</span> <span class="s2">&quot;Found file: </span><span class="p">$(</span><span class="nv">$_</span><span class="p">.</span><span class="n">FullName</span><span class="p">)</span><span class="s2">&quot;</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="index.html#__codelineno-9-13"></a>    <span class="p">}</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="index.html#__codelineno-9-14"></a><span class="p">}</span>
+</code></pre></div>
+<p><img alt="image-20240305170121489" src="../images/17048cfa4b2024-03-05-090122.png" /></p>
+<p>根据时间筛选文件</p>
+<p>以查找某个时间点，在这个时间点前 5 分钟创建的所有文件</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="index.html#__codelineno-10-1"></a><span class="nv">$intervalMinutes</span> <span class="p">=</span> <span class="n">5</span>  <span class="c"># 前分钟数</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="index.html#__codelineno-10-2"></a><span class="nv">$targetDateTimeStr</span> <span class="p">=</span> <span class="s2">&quot;2024-03-05 17:02&quot;</span>  <span class="c"># 时间点</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="index.html#__codelineno-10-3"></a><span class="nv">$targetDateTime</span> <span class="p">=</span> <span class="no">[DateTime]</span><span class="p">::</span><span class="n">ParseExact</span><span class="p">(</span><span class="nv">$targetDateTimeStr</span><span class="p">,</span> <span class="s2">&quot;yyyy-MM-dd HH:mm&quot;</span><span class="p">,</span> <span class="nv">$null</span><span class="p">)</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="index.html#__codelineno-10-4"></a><span class="nv">$startTime</span> <span class="p">=</span> <span class="nv">$targetDateTime</span><span class="p">.</span><span class="n">AddMinutes</span><span class="p">(-</span><span class="nv">$intervalMinutes</span><span class="p">)</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="index.html#__codelineno-10-5"></a>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="index.html#__codelineno-10-6"></a><span class="nb">Get-PSDrive</span> <span class="n">-PSProvider</span> <span class="n">FileSystem</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="index.html#__codelineno-10-7"></a>    <span class="nv">$drive</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Root</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="index.html#__codelineno-10-8"></a>    <span class="nb">Write-Host</span> <span class="s2">&quot;Searching in drive $drive...&quot;</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="index.html#__codelineno-10-9"></a>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="index.html#__codelineno-10-10"></a>    <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$drive</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="index.html#__codelineno-10-11"></a>        <span class="nv">$_</span><span class="p">.</span><span class="n">CreationTime</span> <span class="o">-ge</span> <span class="nv">$startTime</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">CreationTime</span> <span class="o">-lt</span> <span class="nv">$targetDateTime</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="index.html#__codelineno-10-12"></a>    <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">FullName</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="index.html#__codelineno-10-13"></a>    <span class="nb">Write-Host</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="index.html#__codelineno-10-14"></a><span class="p">}</span>
+</code></pre></div>
+<p><img alt="image-20240305171714640" src="../images/e24204fa602024-03-05-091716.png" /></p>
+<p>查询两个时间点之间新建的文件</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="index.html#__codelineno-11-1"></a><span class="nv">$startTimeStr</span> <span class="p">=</span> <span class="s2">&quot;2024-03-05 17:00&quot;</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="index.html#__codelineno-11-2"></a><span class="nv">$endTimeStr</span> <span class="p">=</span> <span class="s2">&quot;2024-03-05 17:10&quot;</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="index.html#__codelineno-11-3"></a><span class="nv">$startTime</span> <span class="p">=</span> <span class="no">[DateTime]</span><span class="p">::</span><span class="n">MinValue</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="index.html#__codelineno-11-4"></a><span class="nv">$endTime</span> <span class="p">=</span> <span class="no">[DateTime]</span><span class="p">::</span><span class="n">MinValue</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="index.html#__codelineno-11-5"></a>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="index.html#__codelineno-11-6"></a><span class="k">if</span> <span class="p">(</span><span class="no">[DateTime]</span><span class="p">::</span><span class="n">TryParseExact</span><span class="p">(</span><span class="nv">$startTimeStr</span><span class="p">,</span> <span class="s2">&quot;yyyy-MM-dd HH:mm&quot;</span><span class="p">,</span> <span class="no">[System.Globalization.CultureInfo]</span><span class="p">::</span><span class="n">InvariantCulture</span><span class="p">,</span> <span class="no">[System.Globalization.DateTimeStyles]</span><span class="p">::</span><span class="n">None</span><span class="p">,</span> <span class="no">[ref]</span><span class="nv">$startTime</span><span class="p">)</span> <span class="o">-and</span> <span class="no">[DateTime]</span><span class="p">::</span><span class="n">TryParseExact</span><span class="p">(</span><span class="nv">$endTimeStr</span><span class="p">,</span> <span class="s2">&quot;yyyy-MM-dd HH:mm&quot;</span><span class="p">,</span> <span class="no">[System.Globalization.CultureInfo]</span><span class="p">::</span><span class="n">InvariantCulture</span><span class="p">,</span> <span class="no">[System.Globalization.DateTimeStyles]</span><span class="p">::</span><span class="n">None</span><span class="p">,</span> <span class="no">[ref]</span><span class="nv">$endTime</span><span class="p">))</span> <span class="p">{</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="index.html#__codelineno-11-7"></a>    <span class="nb">Get-PSDrive</span> <span class="n">-PSProvider</span> <span class="n">FileSystem</span> <span class="p">|</span> <span class="k">ForEach</span><span class="n">-Object</span> <span class="p">{</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="index.html#__codelineno-11-8"></a>        <span class="nv">$drive</span> <span class="p">=</span> <span class="nv">$_</span><span class="p">.</span><span class="n">Root</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="index.html#__codelineno-11-9"></a>        <span class="nb">Write-Host</span> <span class="s2">&quot;Searching in drive $drive...&quot;</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="index.html#__codelineno-11-10"></a>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="index.html#__codelineno-11-11"></a>        <span class="nb">Get-ChildItem</span> <span class="n">-Path</span> <span class="nv">$drive</span> <span class="n">-Recurse</span> <span class="o">-File</span> <span class="n">-ErrorAction</span> <span class="n">SilentlyContinue</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="index.html#__codelineno-11-12"></a>            <span class="nv">$_</span><span class="p">.</span><span class="n">CreationTime</span> <span class="o">-ge</span> <span class="nv">$startTime</span> <span class="o">-and</span> <span class="nv">$_</span><span class="p">.</span><span class="n">CreationTime</span> <span class="o">-lt</span> <span class="nv">$endTime</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="index.html#__codelineno-11-13"></a>        <span class="p">}</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-ExpandProperty</span> <span class="n">FullName</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="index.html#__codelineno-11-14"></a>        <span class="nb">Write-Host</span> <span class="s2">&quot;&quot;</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="index.html#__codelineno-11-15"></a>    <span class="p">}</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="index.html#__codelineno-11-16"></a><span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="index.html#__codelineno-11-17"></a>    <span class="nb">Write-Host</span> <span class="s2">&quot;Invalid time format. Please make sure the start time and end time are in the format &#39;yyyy-MM-dd HH:mm&#39;.&quot;</span>
+<a id="__codelineno-11-18" name="__codelineno-11-18" href="index.html#__codelineno-11-18"></a><span class="p">}</span>
+</code></pre></div>
+<p><img alt="image-20240305172029428" src="../images/4f315a9b692024-03-05-092031.png" /></p>
+<h3 id="0x02">0x02 确定系统相关信息<a class="headerlink" href="index.html#0x02" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="index.html#__codelineno-12-1"></a>systeminfo
+</code></pre></div>
+<p><img alt="image-20231231232323915" src="../images/d7f41a9ca02023-12-31-152324.png" /></p>
+<h3 id="0x03">0x03 内存中搜索字符串<a class="headerlink" href="index.html#0x03" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>https://edr.sangfor.com.cn/#/introduction/all_tools</p>
+<p>深信服-僵尸网络查杀工具是一款集本地查杀与云查杀功能于一体的恶意软件查杀工具。工具在云端上具备强大的病毒库，可以识别现有网络上大多数活跃的病毒威胁；在本地中又拥有强大的扫描引擎，通过对程序的静态分析以及动态虚拟执行的方式，让Windows上的恶意软件无处遁形。</p>
+</blockquote>
+<p><img alt="image-20240306164018905" src="../images/1ca89479d82024-03-06-084020.png" /></p>
+<p>使用之前可以先更新病毒库</p>
+<p><img alt="image-20240306164122109" src="../images/99bd325d562024-03-06-084124.png" /></p>
+<p>扫描查杀功能就不多介绍了，主要介绍一下威胁检索功能</p>
+<p>使用 <code>xmrig</code> 模拟挖矿病毒</p>
+<p><img alt="image-20240306165635352" src="../images/9a43c9861b2024-03-06-085637.png" /></p>
+<p>可以看到该程序默认会连接挖矿程序作者的捐赠地址 <code>donate.v2.xmrig.com:3333</code> ，就以此为例，使用僵尸网络查杀工具进行搜索</p>
+<p><img alt="image-20240306165856571" src="../images/c621985a242024-03-06-085858.png" /></p>
+<p><img alt="image-20240306165934460" src="../images/4b5760239b2024-03-06-085936.png" /></p>
+<p>成功发现恶意程序</p>
+<h3 id="0x04">0x04 查找文件占用小工具<a class="headerlink" href="index.html#0x04" title="Permanent link">&para;</a></h3>
+<h4 id="1-iobit-unlocker">1. IObit Unlocker<a class="headerlink" href="index.html#1-iobit-unlocker" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>https://www.iobit.com/en/iobit-unlocker.php</p>
+</blockquote>
+<p>使用 <code>ping</code> 来模拟文件占用</p>
+<p><img alt="image-20240706172128675" src="../images/e5a5b4b0d42024-07-06-092130.png" /></p>
+<p>此时直接删除会报错误，使用 IObit Unlocker 进行删除</p>
+<p><img alt="image-20240706172641269" src="../images/96f11f6ff62024-07-06-092643.png" /></p>
+<p><img src="../images/3b3421c9cf2024-07-06-092737.png" alt="image-20240706172736979" style="zoom:50%;" /></p>
+<p><img alt="image-20240706172838312" src="../images/3e0cfe32f42024-07-06-092839.png" /></p>
+<p>成功结束占用该文件的进程，并且并没有直接删除该文件，此时就可以正常删除之前被占用的文件了</p>
+<p><img alt="image-20240706172954789" src="../images/810e8af5772024-07-06-092955.png" /></p>
+<h3 id="0x05">0x05 内网传输文件<a class="headerlink" href="index.html#0x05" title="Permanent link">&para;</a></h3>
+<p>在很多场景，是不允许或者无法通过 U 盘传输文件的，如果开一个 SMB 共享又有点不合规或者冒险，所以今天推荐使用内网传输工具，以 <code>Localsend</code> 为例</p>
+<blockquote>
+<p>https://localsend.org/zh-CN/download</p>
+</blockquote>
+<p>建议下载便携版，这样就不需要额外的安装步骤，也就省去了最后的卸载步骤</p>
+<p>Windows 平台可能需要额外安装 <code>vc_redist.exe</code> ，这个搞运维的师傅肯定很熟悉了，去微软官方下载对应平台的就好</p>
+<blockquote>
+<p>https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#visual-studio-2015-2017-2019-and-2022</p>
+</blockquote>
+<p>服务器安装后就可以正常打开 <code>Localsend</code> 了</p>
+<p><img alt="image-20240708132936053" src="../images/22046c42382024-07-08-052938.png" /></p>
+<p>同时使用 Kali 模拟内网中我们的机器</p>
+<p><img alt="image-20240708133042572" src="../images/fc01a7d8a62024-07-08-053044.png" /></p>
+<p>此时我们希望将Windows 服务器上的文件传输到 Kali 上，我们就在 Windows 上点击 Send，之后选择文件并选择传输到哪台主机上</p>
+<p><img alt="image-20240708133211017" src="../images/ddc8452a302024-07-08-053212.png" /></p>
+<p><img alt="image-20240708133255151" src="../images/338e34467c2024-07-08-053256.png" /></p>
+<p>点击要传输的目标后，我们的 Kali 这边就会收到请求</p>
+<p><img alt="image-20240708133315508" src="../images/01497e8c062024-07-08-053317.png" /></p>
+<p>可以通过 options 设置文件保存位置等，之后选择 Accept 接收文件</p>
+<p><img alt="image-20240708133402897" src="../images/bdf1a9e67a2024-07-08-053404.png" /></p>
+<p><img alt="image-20240708133435577" src="../images/ad08cce88d2024-07-08-053437.png" /></p>
+<p>这样文件就传输过来了，如果我们希望传输给 Windows 服务器也是一样的流程，非常简单</p>
+<div style="page-break-after: always;"></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="../14.%E5%B8%B8%E8%A7%84%E5%AE%89%E5%85%A8%E6%A3%80%E6%9F%A5/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 常规安全检查">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                常规安全检查
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../16.%E7%9F%A5%E8%AF%86%E7%82%B9%E9%99%84%E5%BD%95/" class="md-footer__link md-footer__link--next" aria-label="下一页: 知识点附录">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                知识点附录
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 NOP Team
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["content.code.copy", "navigation.footer", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.expand", "navigation.sections", "navigation.instant", "search.suggest", "search.highlight", "search.share", "content.code.select", "content.code.annotate", "content.code.download", "content.code.edit", "content.code.run", "content.code.tabs", "content.code.fold", "content.code.linenumbers", "content.code.sync", "content.images.lazy"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
+      
+    
+  </body>
+</html>
